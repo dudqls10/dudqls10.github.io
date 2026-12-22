@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#08090b">
+    <meta name="theme-color" content="#ffffff">
     <meta
       name="description"
-      content="센서 하드웨어와 신호 융합부터 RMPflow 안전 제어, Diffusion Policy 통합까지 실제 로봇에서 검증하는 송영빈의 포트폴리오입니다."
+      content="송영빈의 로봇 연구 포트폴리오. 근접센서 설계, 자체 감지 보상, TG-RMP 우회 제어와 Interactive Diffusion Policy의 실로봇 연구 결과를 소개합니다."
     >
     <meta name="author" content="Young Bin Song">
     <meta property="og:type" content="website">
@@ -21,13 +21,14 @@
     <link rel="canonical" href="https://dudqls10.github.io/">
     <link rel="preload" href="youngbin-profile.jpg" as="image">
     <link rel="stylesheet" href="assets/style.css">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-    <link rel="stylesheet" href="assets/style2-hybrid.css">
-    <link rel="stylesheet" href="assets/main-tabs.css?v=20260910-compensation-fit">
+
+
+    <link rel="stylesheet" href="assets/portfolio-hybrid.css">
+    <link rel="stylesheet" href="assets/portfolio-tabs.css?v=20261217c">
     <link rel="icon" href="favicon.svg">
-    <script src="assets/site.js?v=20260910-compensation-wide" defer></script>
+    <script src="assets/portfolio-site.js?v=20261217c" defer></script>
     <title>송영빈 | Robotics Sensing &amp; Control Engineer</title>
+    <link rel="stylesheet" href="assets/research-home.css?v=20261217b">
   </head>
   <body class="home-page index2-preview portfolio-v2 tabbed-home">
     <a class="skip-link" href="#content">본문으로 건너뛰기</a>
@@ -35,12 +36,13 @@
     <main id="content">
       <section class="hero shell" id="top">
         <div class="hero-copy">
-          <p class="eyebrow">Proximity Sensing · Reactive Control · Physical AI</p>
+          <p class="eyebrow">Proximity Sensing · Reactive Control<span> · Physical AI</span></p>
           <h1>Young Bin Song</h1>
           <h2 class="hero-role">Robotics Sensing &amp; Control Engineer</h2>
           <p class="hero-subrole">
             <span>M.S. Candidate in Mechanical Engineering</span><span class="hero-affiliation">Robotory Lab · Sungkyunkwan University</span>
           </p>
+          <p class="research-intro">로봇용 근접센서를 설계하고, 로봇이 주변 장애물을 피한 뒤에도<br class="bio-break"> 작업을 이어갈 수 있도록 제어 알고리즘을 개발합니다.</p>
           <div class="hero-profile-links" aria-label="연락처와 이력서">
             <button class="contact-trigger" type="button">Contact <span aria-hidden="true">↗</span></button>
             <a href="Young_Bin_Song_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
@@ -55,19 +57,19 @@
 
       <nav class="home-view-nav shell" aria-label="포트폴리오 메뉴" role="tablist" data-home-tabs>
         <button class="home-view-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="work" data-home-tab="work">
-          <span>01</span><strong>Research Projects</strong>
+          <span>01</span><strong>Research Projects</strong><b class="mobile-name">연구</b>
         </button>
         <button class="home-view-tab" type="button" role="tab" aria-selected="false" aria-controls="experience" data-home-tab="experience">
-          <span>02</span><strong>Experience &amp; Education</strong>
+          <span>02</span><strong>Experience &amp; Education</strong><b class="mobile-name">경력·학력</b>
         </button>
         <button class="home-view-tab" type="button" role="tab" aria-selected="false" aria-controls="publications" data-home-tab="publications">
-          <span>03</span><strong>Publications &amp; Awards</strong>
+          <span>03</span><strong>Publications &amp; Awards</strong><b class="mobile-name">논문·수상</b>
         </button>
         <button class="home-view-tab" type="button" role="tab" aria-selected="false" aria-controls="skills" data-home-tab="skills">
-          <span>04</span><strong>Tools</strong>
+          <span>04</span><strong>Tools</strong><b class="mobile-name">기술</b>
         </button>
         <button class="home-view-tab" type="button" role="tab" aria-selected="false" aria-controls="undergraduate" data-home-tab="undergraduate">
-          <span>05</span><strong>Undergraduate Projects</strong>
+          <span>05</span><strong>Undergraduate Projects</strong><b class="mobile-name">학부작품</b>
         </button>
       </nav>
 
@@ -83,27 +85,27 @@
           <button class="research-tab is-active" id="research-tab-sensing" type="button" role="tab" aria-selected="true" aria-controls="research-sensing" data-research-tab="research-sensing">
             Sensing <span>&amp; Estimation</span>
           </button>
-          <button class="research-tab" id="research-tab-interaction" type="button" role="tab" aria-selected="false" aria-controls="research-interaction" data-research-tab="research-interaction" tabindex="-1">
-            Motion <span>&amp; Interaction</span>
-          </button>
-          <button class="research-tab" id="research-tab-learning" type="button" role="tab" aria-selected="false" aria-controls="research-robot-learning" data-research-tab="research-robot-learning" tabindex="-1">
-            Robot <span>Learning</span>
+          <button class="research-tab" id="research-tab-control-learning" type="button" role="tab" aria-selected="false" aria-controls="research-control-learning" data-research-tab="research-control-learning" tabindex="-1">
+            Control <span>&amp; Learning</span>
           </button>
         </div>
 
         <div class="research-panel is-active" id="research-sensing" role="tabpanel" aria-labelledby="research-tab-sensing" data-research-panel>
           <div class="research-card-grid">
             <article id="research-sensor">
-              <a class="research-card" href="projects/proximity-sensor-platform.html" aria-labelledby="research-sensor-title" aria-describedby="research-sensor-summary">
-                <div class="research-card-media research-card-media-sensor">
-                  <img src="projects/module-design.png" alt="센서 모듈과 로봇별 지지부로 구성된 모듈형 근접센서 시스템" loading="lazy" decoding="async">
+              <div class="research-card sensor-versions" role="group" aria-labelledby="research-sensor-title">
+                <div class="research-card-media research-card-media-sensor" style="padding:0;background:#e4e8ed">
+                  <img style="width:100%;height:100%;max-height:none;max-width:none;object-fit:cover;padding:0" src="projects/board-renders/card.png" alt="정전용량 센서, ToF 센서와 MCU 전원 기판을 같은 축척으로 렌더링한 모습" loading="lazy" decoding="async">
                 </div>
                 <div class="research-card-body">
                   <h3 id="research-sensor-title">Proximity Sensing</h3>
-                  <p id="research-sensor-summary">정전용량·ToF 센서를 통합한 로봇 장착형 근접센서 시스템.</p>
-                  <span class="research-card-link">프로젝트 보기 <span aria-hidden="true">↗</span></span>
+                  <p id="research-sensor-summary">정전용량·ToF 센서를 결합한 로봇용 근접센서입니다. 기판 설계부터 거리 추정과 로봇 장착 시험까지 다룹니다.</p>
+                  <div class="sensor-version-links">
+                    <a class="research-card-link sensor-system-link" href="projects/proximity-sensor-platform.html">기존 버전 <span aria-hidden="true">↗</span></a>
+                    <a class="research-card-link sensor-hardware-link" href="projects/proximity-sensor-platform-pcb.html">회로 설계 버전 <span aria-hidden="true">↗</span></a>
+                  </div>
                 </div>
-              </a>
+              </div>
             </article>
             <article id="research-signal">
               <div class="research-card">
@@ -123,8 +125,8 @@
                   </div>
                 </div>
                 <a class="research-card-body" href="projects/self-detection-compensation.html" aria-labelledby="research-signal-title" aria-describedby="research-signal-summary">
-                  <h3 id="research-signal-title">Self-Detection Compensation</h3>
-                  <p id="research-signal-summary">로봇 동작에 따른 센서 자체 감지 응답을 학습하고 보상.</p>
+                  <h3 id="research-signal-title">Self-Sensing Compensation &amp; Sensor Fusion</h3>
+                  <p id="research-signal-summary">로봇 자체를 감지한 신호를 정전용량과 ToF 센서별로 구분하고, 두 거리값을 융합했습니다.</p>
                   <span class="research-card-link">프로젝트 보기 <span aria-hidden="true">↗</span></span>
                 </a>
               </div>
@@ -132,7 +134,7 @@
           </div>
         </div>
 
-        <div class="research-panel" id="research-interaction" role="tabpanel" aria-labelledby="research-tab-interaction" data-research-panel hidden>
+        <div class="research-panel" id="research-control-learning" role="tabpanel" aria-labelledby="research-tab-control-learning" data-research-panel hidden>
           <div class="research-card-grid">
             <article id="research-control">
               <a class="research-card" href="projects/rmpflow-safety-control.html" aria-labelledby="research-control-title" aria-describedby="research-control-summary">
@@ -142,45 +144,27 @@
                   </video>
                 </div>
                 <div class="research-card-body">
-                  <h3 id="research-control-title">Reactive Control</h3>
-                  <p id="research-control-summary">근접센서와 RMPflow를 연결한 반응형 장애물 회피 제어.</p>
+                  <h3 id="research-control-title">Reactive Motion Control</h3>
+                  <p id="research-control-summary">근접센서로 장애물을 피하고, 목표 추종이 멈출 때 TG-RMP가 우회 방향을 선택합니다.</p>
                   <span class="research-card-link">프로젝트 보기 <span aria-hidden="true">↗</span></span>
                 </div>
               </a>
             </article>
-            <article id="research-compliance">
-              <a class="research-card" href="projects/avoidance-compliance-control.html" aria-labelledby="research-compliance-title" aria-describedby="research-compliance-summary research-compliance-status">
-                <div class="research-card-media research-card-media-framework">
-                  <img src="projects/avoidance-compliance-assets/react-framework.png" alt="F/T 기반 Intrinsic Contact Sensing과 Proximity Sensor 기반 Avoidance를 RMPflow로 통합하는 REACT 프레임워크" width="3997" height="2183" loading="lazy" decoding="async">
+            <article id="research-learning">
+              <a class="research-card" href="projects/interactive-diffusion-policy.html" aria-labelledby="research-learning-title" aria-describedby="research-learning-summary">
+                <div class="research-card-media">
+                  <video autoplay muted loop playsinline preload="none" poster="media/interactive-safety-poster.jpg" aria-label="Diffusion Policy와 RMPflow를 통합한 로봇 조작 및 회피 실험">
+                    <source src="media/interactive-safety.mp4" type="video/mp4">
+                  </video>
                 </div>
                 <div class="research-card-body">
-                  <div class="research-card-heading">
-                    <h3 id="research-compliance-title">REACT</h3>
-                    <span class="research-status" id="research-compliance-status"><i aria-hidden="true"></i>Ongoing Research</span>
-                  </div>
-                  <p id="research-compliance-summary">F/T 기반 Intrinsic과 근접센서 기반 Avoidance를 RMPflow로 통합하는 회피–순응 전환 연구.</p>
+                  <h3 id="research-learning-title">Interactive Diffusion Policy</h3>
+                  <p id="research-learning-summary">RB10이 물체를 옮기는 도중 장애물을 만나면 근접센서로 회피하고, 학습한 경로에서 벗어나도 작업을 재개합니다.</p>
                   <span class="research-card-link">프로젝트 보기 <span aria-hidden="true">↗</span></span>
                 </div>
               </a>
             </article>
           </div>
-        </div>
-
-        <div class="research-panel" id="research-robot-learning" role="tabpanel" aria-labelledby="research-tab-learning" data-research-panel hidden>
-          <article id="research-learning">
-            <a class="research-card research-card-featured" href="projects/interactive-diffusion-policy.html" aria-labelledby="research-learning-title" aria-describedby="research-learning-summary">
-              <div class="research-card-media">
-                <video autoplay muted loop playsinline preload="none" poster="media/interactive-safety-poster.jpg" aria-label="Diffusion Policy와 RMPflow를 통합한 로봇 조작 및 회피 실험">
-                  <source src="media/interactive-safety.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="research-card-body">
-                <h3 id="research-learning-title">Interactive Diffusion Policy</h3>
-                <p id="research-learning-summary">Diffusion Policy의 작업 수행, RMPflow의 회피, LPB의 작업 복귀를 연결한 실로봇 조작 시스템.</p>
-                <span class="research-card-link">프로젝트 보기 <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
         </div>
       </section>
 
@@ -189,11 +173,28 @@
           <span class="section-index">03</span>
           <div>
             <h2>Publications &amp; Awards</h2>
-            <p class="section-deck">Published research and engineering recognition</p>
+            <p class="section-deck">Preprint · Conference paper · Master’s thesis</p>
           </div>
         </div>
 
         <div class="publication-awards-layout">
+          <div class="paper-list">
+          <article class="publication-feature" id="idp-paper">
+            <a class="publication-preview" href="https://arxiv.org/abs/2611.36128" target="_blank" rel="noopener" aria-label="IDP arXiv 논문 보기">
+              <img src="media/publications/idp-preview.png" alt="Interactive Diffusion Policy 공개 논문 첫 페이지" loading="lazy" width="850" height="1100">
+            </a>
+            <div class="publication-copy">
+              <p class="publication-meta">arXiv preprint · 2026.11.26</p>
+              <h3><a href="https://arxiv.org/abs/2611.36128" target="_blank" rel="noopener">Interactive Diffusion Policy: Safe Reactive Avoidance through Proximity Sensing in Human-Robot Shared Environments</a></h3>
+              <p class="publication-authors">Yeong Gwang Son*, Hyunchang Kang*, <strong>Youngbin Song</strong>, Hyunjoon Cho, Hyouk Ryeol Choi</p>
+              <p class="author-note">* Equal contribution</p>
+              <nav class="paper-links" aria-label="IDP 논문 자료">
+                <a href="https://arxiv.org/abs/2611.36128" target="_blank" rel="noopener">arXiv:2611.36128 ↗</a>
+                <a href="https://interactive-diffusion-policy.github.io/" target="_blank" rel="noopener">Project page ↗</a>
+                <a href="projects/interactive-diffusion-policy.html">연구 소개 →</a>
+              </nav>
+            </div>
+          </article>
           <article class="publication-feature">
             <a
               class="publication-preview"
@@ -210,19 +211,19 @@
                 loading="lazy"
                 decoding="async"
               >
-              <span class="publication-type">Conference Paper</span>
-              <span class="publication-open" aria-hidden="true">↗</span>
+              
+              
             </a>
 
             <div class="publication-copy">
-              <p class="publication-meta">KRoC 2026 · 2026.02.04</p>
+              <p class="publication-meta">KRoC 2026 · Conference paper · 2026.02.04</p>
               <h3>
                 <a href="media/publications/kroc-2026-proximity-sensor-platform.pdf" target="_blank" rel="noopener">
                   안전한 인간-로봇 상호작용(HRI)을 위한 정전용량 기반의 비접촉식 근접센서 플랫폼 개발
                 </a>
               </h3>
               <p class="publication-authors">
-                Y. B. Song et al.
+                <strong>Young Bin Song</strong>, Hyun Chang Kang, Hyuk Jae Sung, Sung Jin Han, Hyouk Ryeol Choi
               </p>
               <p class="publication-summary">
                 모듈형 정전용량 근접센서와 환경 드리프트 보상 구조를 제안하고, UR10 기반 거리 측정과 비상정지 연동으로 검증했습니다.
@@ -238,6 +239,18 @@
             </div>
           </article>
 
+          <article class="thesis-record" id="thesis">
+            <p class="publication-meta">Master’s thesis · Sungkyunkwan University</p>
+            <h3>Reactive Motion Control for Proximity-Aware Robot Manipulation</h3>
+            <p class="thesis-ko">근접 인지 기반 로봇 조작을 위한 반응형 동작 제어</p>
+            <nav class="chapter-links" aria-label="학위논문 관련 연구">
+              <a href="projects/proximity-sensor-platform.html"><span>02</span> 근접센서</a>
+              <a href="projects/self-detection-compensation.html"><span>03</span> 자체 감지 보상</a>
+              <a href="projects/rmpflow-safety-control.html"><span>04</span> TG-RMP</a>
+              <a href="projects/interactive-diffusion-policy.html"><span>05</span> IDP</a>
+            </nav>
+          </article>
+          </div>
           <div class="awards-column">
             <div class="awards-heading">
               <span>Awards</span>
@@ -330,10 +343,11 @@
                 <img src="media/experience/skku-emblem.jpg" alt="성균관대학교 교표" width="602" height="602" loading="lazy" decoding="async">
               </figure>
               <div class="experience-card-copy">
-                <time datetime="2025-03">2025.03—2027.02</time>
+                <time datetime="2025-03">Mar 2025 — Feb 2027 (expected)</time>
                 <p class="experience-role">M.S. in Mechanical Engineering</p>
                 <h3>Sungkyunkwan University</h3>
-                <p>Robotory Lab · Advisor: Prof. Hyuk-Ryeol Choi · GPA 4.0/4.5</p>
+                <p>Robotory Lab · Prof. Hyouk Ryeol Choi · GPA 4.0/4.5</p>
+                <a class="thesis-jump" href="#thesis">Master’s thesis →</a>
               </div>
             </article>
 
@@ -377,13 +391,13 @@
             <span>03</span>
             <h3>Robot Control &amp; Software</h3>
             <strong>ROS 2 · RMPflow · Pinocchio · C++ · PREEMPT_RT</strong>
-            <p>기구학 기반 제어와 근접 회피, 실시간 로봇 실행 환경 구성</p>
+            <p>기구학 기반 실시간 제어, 근접 회피 및 TG-RMP 우회 정책 구현</p>
           </article>
           <article>
             <span>04</span>
             <h3>Learning &amp; Data</h3>
             <strong>Python · PyTorch · TensorFlow · MATLAB</strong>
-            <p>센서 데이터 처리와 학습 모델, Diffusion Policy 기반 로봇 정책 적용</p>
+            <p>MLP 기반 자체 감지 보상과 Diffusion Policy 실로봇 연동</p>
           </article>
         </div>
 
@@ -453,8 +467,8 @@
     </main>
 
     <footer class="shell">
-      <span>© 2026 Song Youngbin</span>
-      <span><a href="https://dudqls10.github.io/">dudqls10.github.io</a></span>
+      <span>© 2026 Young Bin Song</span>
+      <span><a href="index.html">dudqls10.github.io</a></span>
       <a href="#top">Back to top ↑</a>
     </footer>
 

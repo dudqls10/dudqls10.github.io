@@ -4,26 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/style2-hybrid.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/portfolio-hybrid.css">
+  <script src="../assets/portfolio-site.js" defer></script>
   <title>Proximity-Based Reactive Motion Control | 송영빈</title>
   <meta
     name="description"
-    content="근접센서 기반 RMPflow 제어와 local minimum 완화를 위한 TG-RMP를 RB10에 적용한 반응형 모션 제어 시스템입니다."
+    content="RB10 로봇이 장애물 앞에서 멈추는 문제를 줄이기 위해 RMPflow에 우회 방향을 선택하는 Tangential Guidance RMP를 결합했습니다."
   >
   <link rel="shortcut icon" href="../favicon.svg">
   <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/project-consistency.css?v=mobile-2">
+  <link rel="stylesheet" href="../assets/control-revision.css">
   <script src="../assets/project-usability.js" defer></script>
 </head>
-<body class="sensor-detail index2-preview portfolio-v2 project-v2">
+<body class="sensor-detail index2-preview portfolio-v2 project-v2 control-revision">
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <main id="main-content" class="project-page sensor-page rmpflow-page">
     <header class="site-header">
-      <a class="wordmark" href="../index.html">SONG YOUNGBIN</a>
+      <a class="wordmark" href="../index.html">Young Bin Song</a>
       <nav class="project-quick-nav" aria-label="페이지 빠른 이동">
         <a href="#objective-title">01 Goal</a>
         <a href="#framework-title">02 Controller</a>
@@ -36,17 +35,16 @@
 
     <section class="sensor-hero" aria-labelledby="project-title">
       <div class="sensor-hero-copy">
-        <a class="back-link" href="../index.html#work">← Portfolio Home</a>
+        <a class="back-link" href="../index.html#research-control-learning">← Portfolio Home</a>
         <p class="eyebrow">인간-로봇 상호작용을 위한 반응형 제어</p>
         <h1 id="project-title">Proximity-Based<br>Reactive Motion<br>Control</h1>
         <p class="sensor-hero-tagline">
           Proximity Sensing · RMPflow Control · Tangential Guidance
         </p>
         <p class="project-lead">
-          근접센서의 거리값을 기반으로 RB10이 주변 장애물에 연속적으로 반응하도록
-          RMPflow 제어기를 구성했습니다. 기본 제어기에서 나타난 local minimum을
-          완화하기 위해 장애물 접선 방향의 우회 동작을 생성하는 TG-RMP를
-          추가했습니다.
+          사람의 손이 경로를 가로막으면 목표를 향하는 명령과 손을 피하는 명령이 서로 상쇄돼 로봇이 멈춥니다.
+          이때 로봇이 손을 돌아 목표에 도달하도록 우회 방향을 선택하고 조정하는
+          Tangential Guidance RMP(TG-RMP)를 개발했습니다.
         </p>
       </div>
 
@@ -56,8 +54,7 @@
           <div>
             <dt>담당 범위</dt>
             <dd>
-              근접센서 기반 Reactive Motion Controller 구현<br>
-              local minimum 완화를 위한 TG-RMP 개발
+              근접센서 기반 RMPflow 제어기 구현 및 TG-RMP 개발
             </dd>
           </div>
           <div>
@@ -66,7 +63,11 @@
           </div>
           <div>
             <dt>검증 결과</dt>
-            <dd>RB10에서 연속적인 근접 장애물 회피 및 local minimum 완화</dd>
+            <dd><a href="#recovery-title" class="cr-link">네 가지 접근 상황에서 목표 도달 10/40회 → 40/40회 ↘</a></dd>
+          </div>
+          <div>
+            <dt>실험 영상</dt>
+            <dd><a href="#avoidance-comparison" class="cr-link">TG-RMP 적용 전후 비교 ↘</a></dd>
           </div>
           <div>
             <dt>기술</dt>
@@ -94,14 +95,11 @@
           <p>제어 목표</p>
         </div>
         <div>
-          <h2 id="objective-title">안전한 HRI를 위한<br>근접 반응형 제어</h2>
-          <p class="section-subtitle">HRI · 근접 장애물 회피 · 목표 진행 유지</p>
+          <h2 id="objective-title">손을 피해 목표까지<br>이어지는 움직임</h2>
+          <p class="section-subtitle">근접 감지 · 실시간 회피 · 목표 추종</p>
           <p class="section-intro">
-            HRI 환경에서는 작업자나 주변 물체가 로봇의 동작 범위에 가까워지는
-            상황이 발생할 수 있습니다. 안전성과 작업 연속성을 함께 확보하려면,
-            로봇이 이러한 근접 상황을 인지하고 충돌을 피하는 방향으로 움직임을
-            조정할 필요가 있습니다. 이에 근접 장애물에 반응하면서 목표 진행을
-            유지하는 제어를 목표로 했습니다.
+            사람과 로봇이 작업 공간을 공유하면 손이 로봇 팔의 여러 지점에 접근할 수 있습니다.
+            어느 링크에 손이 가까워지든 로봇이 감지한 거리에 따라 경로를 바꾸고 목표를 향해 움직이도록 설계했습니다.
           </p>
         </div>
       </header>
@@ -109,18 +107,18 @@
       <div class="rmp-gap-grid">
         <article>
           <span>01</span>
-          <h3>HRI 근접 상황</h3>
-          <p>작업자나 주변 물체의 접근으로 로봇 주변의 환경이 계속 변할 수 있습니다.</p>
+          <h3>거리 측정</h3>
+          <p>RB10의 20개 근접센서가 로봇 표면과 주변 물체 사이의 거리를 측정합니다.</p>
         </article>
         <article>
           <span>02</span>
           <h3>반응형 회피</h3>
-          <p>근접 거리에 따라 충돌을 피하는 방향으로 움직임을 연속적으로 조정합니다.</p>
+          <p>손이 가까워진 링크가 손에서 멀어지도록 회피 명령을 만듭니다.</p>
         </article>
         <article>
           <span>03</span>
           <h3>목표 진행 유지</h3>
-          <p>회피 과정에서도 목표를 향한 진행이 유지되도록 합니다.</p>
+          <p>회피와 목표 추종이 충돌하면 옆으로 돌아갈 방향을 찾습니다.</p>
         </article>
       </div>
     </section>
@@ -144,7 +142,7 @@
       </header>
 
       <figure class="figure-panel rmp-framework-figure">
-        <img
+        <img width="6358" height="2576"
           src="rmpflow-assets/rmpflow-framework.jpg"
           alt="로봇 상태의 task-space 매핑부터 Target, Collision, Joint Limit, Damping, Axis Target, Joint Velocity Limit RMP 결합과 최종 로봇 동작 생성까지의 RMPflow 제어 구조"
           loading="lazy"
@@ -178,7 +176,7 @@
           </div>
         </header>
         <figure class="figure-panel rmp-rviz-figure">
-          <img
+          <img width="1944" height="1125"
             src="rmp-simulation.png"
             alt="근접센서 감지 범위와 장애물 회피를 표시한 RViz 화면"
             loading="lazy"
@@ -251,7 +249,7 @@
         </div>
         <div>
           <h2 id="failure-title">충돌은 피했지만,<br>진행하지 못했다</h2>
-          <p class="section-subtitle">목표–충돌 정책 대립 · 제어 명령 상쇄</p>
+          <p class="section-subtitle">목표 추종과 충돌 회피 · 제어 명령 상쇄</p>
           <p class="section-intro">
             기본 제어기는 근접 장애물과의 충돌을 피했지만, 장애물이 목표 진행
             방향을 가로막는 조건에서는 목표 추종과 충돌 회피 정책이 서로 다른
@@ -277,27 +275,54 @@
           <p>제어기 확장</p>
         </div>
         <div>
-          <h2 id="escape-title" class="rmp-tg-title">TG-RMP <span>Tangential Guidance</span></h2>
-          <p class="section-subtitle">접선 방향 선택 · 가속도 생성 · Metric 설정</p>
+          <h2 id="escape-title" class="rmp-tg-title">TG-RMP <span>Tangential Guidance RMP</span></h2>
+          <p class="section-subtitle">기준 센서 선택 · 우회 방향 결정 · 동작 중 방향 수정</p>
           <p class="section-intro">
-            local minimum을 완화하기 위해 기존 RMPflow 트리에 TG-RMP leaf를
-            추가했습니다. TG-RMP는 장애물 주변의 접선 방향을 선택하고, 해당
-            방향으로 움직이기 위한 가속도와 정책의 영향도를 정하는 Metric을
-            생성해 기존 정책과 함께 결합됩니다.
+            목표 방향을 가로막는 물체를 감지한 센서 중 거리가 가장 짧은 센서를 기준으로 삼습니다.
+            센서를 장착한 방향이 감지축을 정합니다. 이 축에 수직인 평면에서 우회 방향을 찾고,
+            해당 방향으로 움직일 가속도와 가중치를 기존 RMPflow 제어기에 더합니다.
           </p>
         </div>
       </header>
 
+      <figure class="figure-panel cr-framework cr-plane">
+        <a href="research-figures/tangent-plane.png" aria-label="우회 방향의 기준 평면 확대">
+          <img src="research-figures/tangent-plane.png" width="1774" height="887" loading="lazy" alt="센서의 파란색 감지축과 수직인 노란 평면 위에서 갈색 화살표로 우회 방향을 표시한 모식도">
+        </a>
+        <figcaption>파란 화살표는 기준 센서의 감지축, 노란 평면은 우회 방향을 고르는 범위입니다 · 석사학위논문 그림 4.3</figcaption>
+      </figure>
+
+      <div class="cr-explanation">
+        <h3>처음 고른 방향을 언제 바꿀까?</h3>
+        <p>여덟 후보를 기존 제어 정책과 각각 결합해 움직임을 예측하고, 목표에 접근하면서 옆으로 이동할 수 있는 방향을 고릅니다.
+          실제 동작 중에는 목표에 얼마나 가까워졌는지, 손과의 거리가 어떻게 달라지는지 확인해 방향을 유지하거나 수정합니다.</p>
+      </div>
+      <div class="cr-cases">
+        <figure>
+          <a href="research-figures/heading-1.png" aria-label="초기 선택 · 135° 그림 확대"><img width="537" height="648" src="research-figures/heading-1.png" alt="기준 센서와 우회 방향 후보 여덟 개 중 선택한 135도 방향" loading="lazy"></a>
+          <figcaption><strong>초기 선택 · 135°</strong>여덟 후보 중 가장 높은 점수를 받은 135° 방향으로 출발합니다.</figcaption>
+        </figure>
+        <figure>
+          <a href="research-figures/heading-2.png" aria-label="손과의 거리 감소 그림 확대"><img width="538" height="648" src="research-figures/heading-2.png" alt="손과 가까워진 뒤 각도를 키우는 쪽으로 전환하는 모습" loading="lazy"></a>
+          <figcaption><strong>손과의 거리 감소</strong>센서와 손이 가까워지자 양쪽 후보를 다시 비교해 각도를 키우는 쪽을 고릅니다.</figcaption>
+        </figure>
+        <figure>
+          <a href="research-figures/heading-3.png" aria-label="방향 수정 · 140.4° 그림 확대"><img width="538" height="648" src="research-figures/heading-3.png" alt="방향을 135도에서 140.4도로 바꾼 결과" loading="lazy"></a>
+          <figcaption><strong>방향 수정 · 140.4°</strong>같은 센서의 기준 평면에서 각도를 5.4° 키워 우회를 이어갑니다.</figcaption>
+        </figure>
+      </div>
+      <p class="cr-source">석사학위논문 그림 4.8 · 초기 제어기에서 기록한 한 사례입니다.</p>
+
       <figure class="figure-panel rmp-tg-framework-figure">
         <div class="rmp-tg-image-scroll">
-          <img
+          <img width="6477" height="3635"
             src="rmpflow-assets/tg-rmp-framework.jpg"
             alt="RMPflow의 기본 정책에 TG-RMP를 추가하고 접선 방향, 목표 가속도, Metric, 방향 갱신을 통해 local minimum을 완화하는 확장 제어 구조"
             loading="lazy"
           >
         </div>
         <figcaption>
-          확장 제어기 · 기본 RMP 말단 정책과 추가된 TG-RMP 접선 정책
+          목표 추종과 충돌 회피에 우회 동작을 더한 제어기
           <span>좌우로 밀어 전체 구조를 확인하세요.</span>
         </figcaption>
       </figure>
@@ -311,86 +336,132 @@
           <p>적용 전후 검증</p>
         </div>
         <div>
-          <h2 id="recovery-title">local minimum<br>완화</h2>
+          <h2 id="recovery-title">네 가지 접근 상황에서<br>목표 도달 40/40회</h2>
+          <p class="section-subtitle">RB10 · 네 가지 상황 × 조건별 10회 · 총 80회</p>
           <p class="section-intro">
-            동일한 장애물 배치에서 TG-RMP 적용 전후를 비교했습니다.
-            TG-RMP 적용 시 장애물의 접선 방향으로 우회 동작이 추가되어,
-            기본 제어기에서 나타난 정체가 완화되고 목표를 향한 진행이 이어졌습니다.
+            손이 경로를 막고 있는 10초 안에 로봇 말단이 목표에서 1.2 mm 이내에 도달하면 성공으로 판정했습니다.
+            기본 제어기는 40회 중 10회, TG-RMP를 추가한 제어기는 40회 모두 목표에 도달했습니다.
           </p>
         </div>
       </header>
 
-      <div class="rmp-escape-case-list">
-        <article class="rmp-escape-case">
-          <header>
-            <h3>장애물 배치 01</h3>
-          </header>
-          <div class="rmp-video-pair">
-            <figure>
-              <video muted loop playsinline controls preload="none">
-                <source src="rmpflow-assets/escape-body-before.mp4" type="video/mp4">
-              </video>
-              <figcaption>W/O TG-RMP</figcaption>
-            </figure>
-            <figure>
-              <video muted loop playsinline controls preload="none">
-                <source src="rmpflow-assets/escape-body-after.mp4" type="video/mp4">
-              </video>
-              <figcaption>W TG-RMP</figcaption>
-            </figure>
+      <section class="cr-trials" id="avoidance-comparison" aria-labelledby="trial-heading">
+        <div class="cr-trial-head">
+          <h3 id="trial-heading">우회 동작 비교</h3>
+          <div class="cr-trial-tabs" data-trial-tabs role="tablist" aria-label="손의 접근 상황" hidden>
+            <button type="button" id="tab-frontal" role="tab" data-trial-tab="trial-frontal" aria-controls="trial-frontal">말단 정면 접근</button>
+            <button type="button" id="tab-link" role="tab" data-trial-tab="trial-link" aria-controls="trial-link">링크 접근</button>
+            <button type="button" id="tab-left-hand" role="tab" data-trial-tab="trial-left-hand" aria-controls="trial-left-hand">왼손 접근</button>
+            <button type="button" id="tab-right-hand" role="tab" data-trial-tab="trial-right-hand" aria-controls="trial-right-hand">오른손 접근</button>
           </div>
-        </article>
+        </div>
+        <div id="trial-frontal" role="tabpanel" data-trial-panel aria-labelledby="tab-frontal">
+          <figure>
+            <div class="cr-trial-labels" aria-hidden="true">
+              <span>TG-RMP 미적용</span><span>TG-RMP 적용</span>
+            </div>
+            <video width="1920" height="748" controls playsinline muted loop preload="none" poster="rmpflow-assets/tg-rmp-frontal.jpg"
+              aria-label="말단 정면 접근 실험, 왼쪽 TG-RMP 미적용, 오른쪽 TG-RMP 적용" aria-describedby="description-frontal">
+              <source src="rmpflow-assets/tg-rmp-frontal.mp4" type="video/mp4">
+              <a href="rmpflow-assets/tg-rmp-frontal.mp4">말단 정면 접근 비교 영상 열기</a>
+            </video>
+            <figcaption id="description-frontal">손이 말단 위를 가로막자 기본 제어기는 손 아래에서 멈췄습니다. TG-RMP를 적용한 로봇은 손을 돌아 위쪽 목표에 도달했습니다.</figcaption>
+          </figure>
+        </div>
+        <div id="trial-link" role="tabpanel" data-trial-panel aria-labelledby="tab-link">
+          <figure>
+            <div class="cr-trial-labels" aria-hidden="true">
+              <span>TG-RMP 미적용</span><span>TG-RMP 적용</span>
+            </div>
+            <video width="1920" height="748" controls playsinline muted loop preload="none" poster="rmpflow-assets/tg-rmp-link.jpg"
+              aria-label="링크 접근 실험, 왼쪽 TG-RMP 미적용, 오른쪽 TG-RMP 적용" aria-describedby="description-link">
+              <source src="rmpflow-assets/tg-rmp-link.mp4" type="video/mp4">
+              <a href="rmpflow-assets/tg-rmp-link.mp4">링크 접근 비교 영상 열기</a>
+            </video>
+            <figcaption id="description-link">로봇 팔의 링크 아래로 손을 뻗었습니다. TG-RMP를 적용한 로봇은 링크가 손을 피하도록 팔의 자세를 바꾸며 말단을 내렸습니다.</figcaption>
+          </figure>
+        </div>
+        <div id="trial-left-hand" role="tabpanel" data-trial-panel aria-labelledby="tab-left-hand">
+          <figure>
+            <div class="cr-trial-labels" aria-hidden="true">
+              <span>TG-RMP 미적용</span><span>TG-RMP 적용</span>
+            </div>
+            <video width="1920" height="748" controls playsinline muted loop preload="none" poster="rmpflow-assets/tg-rmp-left-hand.jpg"
+              aria-label="왼손 접근 실험, 왼쪽 TG-RMP 미적용, 오른쪽 TG-RMP 적용" aria-describedby="description-left-hand">
+              <source src="rmpflow-assets/tg-rmp-left-hand.mp4" type="video/mp4">
+              <a href="rmpflow-assets/tg-rmp-left-hand.mp4">왼손 접근 비교 영상 열기</a>
+            </video>
+            <figcaption id="description-left-hand">왼손으로 말단의 이동 경로를 막았습니다. TG-RMP를 적용한 로봇은 손 옆으로 말단을 돌려 목표에 도달했습니다.</figcaption>
+          </figure>
+        </div>
+        <div id="trial-right-hand" role="tabpanel" data-trial-panel aria-labelledby="tab-right-hand">
+          <figure>
+            <div class="cr-trial-labels" aria-hidden="true">
+              <span>TG-RMP 미적용</span><span>TG-RMP 적용</span>
+            </div>
+            <video width="1920" height="748" controls playsinline muted loop preload="none" poster="rmpflow-assets/tg-rmp-right-hand.jpg"
+              aria-label="오른손 접근 실험, 왼쪽 TG-RMP 미적용, 오른쪽 TG-RMP 적용" aria-describedby="description-right-hand">
+              <source src="rmpflow-assets/tg-rmp-right-hand.mp4" type="video/mp4">
+              <a href="rmpflow-assets/tg-rmp-right-hand.mp4">오른손 접근 비교 영상 열기</a>
+            </video>
+            <figcaption id="description-right-hand">오른손으로 경로를 막자 기본 제어기는 손 앞에서 멈췄습니다. TG-RMP를 적용한 로봇은 손을 우회해 팔을 뻗었습니다.</figcaption>
+          </figure>
+        </div>
+      </section>
 
-        <article class="rmp-escape-case">
-          <header>
-            <h3>장애물 배치 02</h3>
-          </header>
-          <div class="rmp-video-pair">
-            <figure>
-              <video muted loop playsinline controls preload="none">
-                <source src="rmpflow-assets/local-s2-without-tg-rmp.mp4" type="video/mp4">
-              </video>
-              <figcaption>W/O TG-RMP</figcaption>
-            </figure>
-            <figure>
-              <video muted loop playsinline controls preload="none">
-                <source src="rmpflow-assets/local-s2-with-tg-rmp.mp4" type="video/mp4">
-              </video>
-              <figcaption>W TG-RMP</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="rmp-escape-case">
-          <header>
-            <h3>장애물 배치 03</h3>
-          </header>
-          <div class="rmp-video-pair">
-            <figure>
-              <video muted loop playsinline controls preload="none">
-                <source src="rmpflow-assets/local-s1-without-tg-rmp.mp4" type="video/mp4">
-              </video>
-              <figcaption>W/O TG-RMP</figcaption>
-            </figure>
-            <figure>
-              <video muted loop playsinline controls preload="none">
-                <source src="rmpflow-assets/local-s1-with-tg-rmp.mp4" type="video/mp4">
-              </video>
-              <figcaption>W TG-RMP</figcaption>
-            </figure>
-          </div>
-        </article>
+      <table class="cr-table" aria-describedby="trial-note">
+        <caption>손의 접근 상황별 목표 도달률</caption>
+        <thead>
+          <tr><th scope="col">접근 상황</th><th scope="col">TG-RMP 미적용</th><th scope="col">TG-RMP 적용</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">말단 정면 접근</th><td>10%</td><td>100%</td></tr>
+          <tr><th scope="row">링크 접근</th><td>10%</td><td>100%</td></tr>
+          <tr><th scope="row">왼손 접근</th><td>40%</td><td>100%</td></tr>
+          <tr><th scope="row">오른손 접근</th><td>40%</td><td>100%</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">총 도달 횟수</th><td>10 / 40</td><td>40 / 40</td></tr>
+        </tfoot>
+      </table>
+      <p id="trial-note" class="cr-source">석사학위논문 표 4.3 · 우회 방향을 평가할 때 다른 센서의 감지값에 따라 점수를 차감하는 방식을 수정하기 전의 결과입니다.</p>
+      <details class="cr-times">
+        <summary>평균 시행 시간 비교</summary>
+        <table class="cr-table">
+          <caption>목표 변경부터 도달까지 걸린 시간</caption>
+          <thead><tr><th scope="col">접근 상황</th><th scope="col">TG-RMP 미적용</th><th scope="col">TG-RMP 적용</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">말단 정면 접근</th><td>11.59초</td><td>4.91초</td></tr>
+            <tr><th scope="row">링크 접근</th><td>12.98초</td><td>8.45초</td></tr>
+            <tr><th scope="row">왼손 접근</th><td>14.52초</td><td>8.26초</td></tr>
+            <tr><th scope="row">오른손 접근</th><td>11.24초</td><td>8.80초</td></tr>
+          </tbody>
+        </table>
+        <p class="cr-source">각 조건에서 10회씩 측정한 평균입니다. 10초 안에 도달하지 못한 경우에도 손을 치운 뒤 목표에 도달할 때까지의 대기 시간이 포함됩니다.</p>
+      </details>
+      <div class="cr-explanation">
+        <h3>손을 우회한 로봇 말단의 경로</h3>
+        <p>정면에서 손이 접근한 사례입니다. 기본 제어기는 파란색 × 지점에서 멈췄습니다. TG-RMP를 적용하자 로봇 말단이 주황색 경로를 따라 손을 돌아 목표에 도달했습니다.</p>
       </div>
-
+      <figure class="cr-path">
+        <a href="research-figures/tcp-arm.png"><img src="research-figures/tcp-arm.png" width="1203" height="705" loading="lazy" alt="로봇 말단이 손을 피해 이동한 세 시점의 실험 사진 확대"></a>
+        <a href="research-figures/tcp-path.png"><img src="research-figures/tcp-path.png" width="1203" height="846" loading="lazy" alt="정체 지점과 우회 경로를 비교한 TCP 3차원 궤적 확대"></a>
+        <figcaption class="cr-source">석사학위논문 그림 4.7(a) · 초기 제어기의 대표 실험 사진과 로봇 기준 좌표계에서의 TCP 명령 궤적입니다.</figcaption>
+      </figure>
+      <div class="cr-related">
+        <p>TG-RMP는 제어 명령이 상쇄돼 로봇이 멈추는 문제를 다룹니다.
+          IDP 연구에서는 기본 RMPflow로 장애물을 피한 뒤 학습한 작업을 재개하도록 LPB로 동작을 유도했습니다.</p>
+        <a href="interactive-diffusion-policy.html#results-title" class="cr-link">학습한 작업으로 복귀하기 · IDP →</a>
+      </div>
     </section>
 
-    <a class="next-project" href="avoidance-compliance-control.html">
-      <span>Next project</span>
-      <strong>REACT →</strong>
+    <a class="next-project" href="interactive-diffusion-policy.html">
+      <span>다음 프로젝트</span>
+      <strong>Interactive Diffusion Policy →</strong>
     </a>
 
     <footer class="project-footer">
-      <span>© 2026 Song Youngbin</span>
+      <span>© 2026 Young Bin Song</span>
       <a href="../index.html">Home ↑</a>
     </footer>
   </main>

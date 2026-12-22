@@ -1,0 +1,123 @@
+/* IDP-only additions to the shared portfolio layout. */
+.idp-study .sensor-hero-copy { min-width: 0; }
+.idp-study .project-lead strong { white-space: nowrap; color: var(--ink); }
+.idp-study .idp-snapshot {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.7fr;
+  gap: 10px;
+  max-width: 520px;
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.idp-study .idp-snapshot > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.idp-study .idp-snapshot dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.idp-study .idp-snapshot dd {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.idp-study .idp-snapshot > div:last-child dd { color: var(--blue); }
+.idp-study .idp-sample { margin: 9px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.idp-study .idp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; margin-top: 12px; }
+.idp-study .idp-actions > span {
+  font: 600 12px var(--font-mono);
+  letter-spacing: .05em;
+  color: var(--muted);
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+.idp-study .idp-actions a, .idp-study a.idp-results-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font: 600 14px/1.5 var(--font-display);
+  color: var(--blue-dark, #1f49c5);
+  text-decoration: none;
+}
+.idp-study .idp-actions a:hover, .idp-study a.idp-results-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.idp-study :is(.idp-actions a, .submission-chapters button, .resource-links a):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.idp-study :is(.chart-source, .study-setup-figure figcaption) a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.idp-study .idp-scenarios { margin: clamp(42px, 6vw, 76px) 0 0; }
+.idp-study .idp-scenarios h3 {
+  font-size: clamp(22px, 2.4vw, 27px);
+  font-weight: 590;
+  letter-spacing: -.035em;
+  margin: 12px 0;
+}
+.idp-study .idp-scenarios h3 + p {
+  max-width: 46em;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.idp-study .idp-scenarios table {
+  margin-top: 22px;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+.idp-study .idp-scenarios :is(th, td) {
+  padding: 16px 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.idp-study .idp-scenarios th { font-weight: 600; }
+.idp-study .idp-scenarios thead { font-size: 14px; color: var(--muted); }
+.idp-study .idp-scenarios tbody tr:last-child {
+  background: var(--blue-soft, #f6f7ff);
+  color: var(--blue);
+  font-weight: 600;
+}
+.idp-study .idp-scenarios .chart-source { margin-top: 0; }
+.idp-study .submission-chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.idp-study .submission-chapters > span { grid-column: 1 / -1; }
+.idp-study .submission-chapters button { justify-content: flex-start; text-align: left; word-break: keep-all; }
+.idp-study .submission-chapters button > span { margin-left: auto; }
+.idp-study .study-resources h3 { line-height: 1.35; text-wrap: balance; }
+.idp-study .study-resources p strong { color: var(--ink); font-weight: 650; }
+.idp-study .resource-links a:first-child { color: var(--blue); }
+@media (max-width: 920px) {
+  .idp-study .submission-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .idp-study .submission-chapters { grid-template-columns: 1fr; gap: 8px; }
+  .idp-study .idp-actions { gap: 0 14px; }
+  .idp-study .idp-actions a { font-size: 13px; }
+  .idp-study .idp-snapshot dt, .idp-study .idp-sample { font-size: 12px; }
+  .idp-study .idp-scenarios h3 + p { font-size: 15px; }
+  .idp-study .idp-scenarios :is(table, thead) { font-size: 13px; }
+  .idp-study .idp-scenarios :is(th, td) { padding: 12px 6px; }
+  .idp-study .idp-scenarios th:nth-child(2) { width: 37%; }
+}
+@media (max-width: 375px) {
+  .idp-study .idp-snapshot dt { font-size: 11px; }
+}

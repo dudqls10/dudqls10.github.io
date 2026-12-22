@@ -4,26 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/style2-hybrid.css">
-  <script src="../assets/site.js" defer></script>
-  <title>Self-Detection Compensation | 송영빈</title>
+  <link rel="stylesheet" href="../assets/portfolio-hybrid.css">
+  <script src="../assets/portfolio-site.js" defer></script>
+  <title>Self-Sensing Compensation &amp; Sensor Fusion | 송영빈</title>
   <meta
     name="description"
-    content="관절 상태를 기반으로 로봇 동작에 의한 자체 감지 응답을 예측하고, 8개 정전용량 센서 채널의 신호를 보상한 프로젝트입니다."
+    content="로봇 자체를 장애물로 오인하는 문제를 줄이기 위해 관절 상태로 정전용량 신호를 보상하고 자세별 ToF 판별 결과를 거리 융합에 반영했습니다."
   >
   <link rel="shortcut icon" href="../favicon.svg">
   <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/project-consistency.css?v=mobile-2">
+  <link rel="stylesheet" href="../assets/control-revision.css">
   <script src="../assets/project-usability.js" defer></script>
 </head>
-<body class="sensor-detail index2-preview portfolio-v2 project-v2">
+<body class="sensor-detail index2-preview portfolio-v2 project-v2 control-revision">
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <main id="main-content" class="project-page sensor-page self-detection-page">
     <header class="site-header">
-      <a class="wordmark" href="../index.html">SONG YOUNGBIN</a>
+      <a class="wordmark" href="../index.html">Young Bin Song</a>
       <nav class="project-quick-nav" aria-label="페이지 빠른 이동">
         <a href="#problem-title">01 Problem</a>
         <a href="#collection-title">02 Data</a>
@@ -34,16 +33,16 @@
 
     <section class="sensor-hero" aria-labelledby="project-title">
       <div class="sensor-hero-copy">
-        <a class="back-link" href="../index.html#work">← Portfolio Home</a>
-        <p class="eyebrow">로봇 상태 기반 정전용량 센싱</p>
-        <h1 id="project-title">Self-Detection<br>Compensation</h1>
+        <a class="back-link" href="../index.html#research-sensing">← Portfolio Home</a>
+        <p class="eyebrow">로봇 자체 감지 보상과 센서 융합</p>
+        <h1 id="project-title">Self-Sensing<br>Compensation<br>&amp; Sensor Fusion</h1>
         <p class="sensor-hero-tagline">
-          관절 상태 · 자체 감지 응답 예측 · 잔차 보상
+          정전용량 신호 보상 · ToF 판별 · 거리 융합
         </p>
         <p class="project-lead">
-          로봇에 장착된 정전용량 센서는 외부 물체뿐 아니라 로봇 자신의 자세
-          변화에도 반응했습니다. 관절 위치와 속도로 자체 감지 응답을 예측하고,
-          이를 측정값에서 제거해 외부 물체에 의한 잔차 신호를 분리했습니다.
+          로봇이 자기 몸을 장애물로 인식해 불필요하게 멈추는 문제를 줄였습니다.
+          관절 움직임을 바탕으로 정전용량 신호에서 로봇 자체의 영향을 빼고,
+          광학 거리 센서(ToF)가 로봇 표면을 보는지 판별해 두 센서의 거리값을 결합했습니다.
         </p>
       </div>
 
@@ -56,11 +55,11 @@
           </div>
           <div>
             <dt>모델</dt>
-            <dd>8개 센서 채널을 위한 MLP 기반 예측 모델</dd>
+            <dd>정전용량 8채널 MLP · 자세별 ToF 기준 모델</dd>
           </div>
           <div>
             <dt>검증 결과</dt>
-            <dd>RMSE 최대 96.12% 감소 · 분산 최대 99.85% 감소</dd>
+            <dd><a href="#result-title" class="cr-link">3번 채널 신호 RMSE 96.12% 감소 ↘</a></dd>
           </div>
           <div>
             <dt>기술</dt>
@@ -104,14 +103,14 @@
           <p class="section-intro">
             정전용량 센서는 주변 전기장 변화를 측정합니다. 센서가 로봇 표면에
             장착되면 외부 물체가 없어도 링크 사이의 상대 위치가 변하면서
-            자세에 따른 신호 변화가 발생합니다.
+            신호가 변합니다. ToF 센서도 시야에 들어온 다른 로봇 링크까지의 거리를 측정합니다.
           </p>
         </div>
       </header>
 
       <div class="self-problem-layout">
         <figure class="self-problem-visual">
-          <img
+          <img width="6030" height="2971"
             src="self-detection-assets/self-detection-problem.png"
             alt="로봇 자세 변화에 따라 장착형 정전용량 센서에 자체 감지 응답이 발생하는 문제"
             loading="eager"
@@ -145,10 +144,7 @@
 
       <div class="self-control-objective">
         <span>CONTROL OBJECTIVE</span>
-        <strong>
-          관절 상태로 자체 감지 응답을 예측한 뒤 측정값에서 제거해,
-          외부 물체에 의한 잔차 신호를 분리합니다.
-        </strong>
+        <strong>로봇 자체의 움직임에 따른 신호를 줄이면서 실제로 다가오는 물체에는 계속 반응해야 합니다.</strong>
       </div>
     </section>
 
@@ -162,8 +158,7 @@
           <h2 id="collection-title">로봇 동작 기반<br>데이터 수집</h2>
           <p class="section-subtitle">관절 상태 (q, q̇) · 정전용량 응답</p>
           <p class="section-intro">
-            자세에 따라 달라지는 자체 감지 응답을 수집하기 위해 두 가지 반복
-            동작을 구성했습니다. 관절 위치와 속도, 8개 정전용량 센서 채널을
+            자세에 따라 달라지는 자체 감지 응답을 수집하기 위해 외부 장애물이 없는 상태에서 두 가지 동작을 반복했습니다. 관절 위치와 속도, 8개 정전용량 센서 채널을
             동기화해 기록했습니다.
           </p>
         </div>
@@ -198,25 +193,38 @@
           <p>보상 모델</p>
         </div>
         <div>
-          <h2 id="model-title">관절 상태 기반<br>신호 보상</h2>
-          <p class="section-subtitle">MLP · 채널별 예측 · 잔차 보정</p>
+          <h2 id="model-title">두 센서가 로봇 자체를<br>감지할 때</h2>
+          <p class="section-subtitle">정전용량 보상 · ToF 판별 · 가중치 조절</p>
           <p class="section-intro">
-            관절 위치와 속도를 공유 특징 추출부와 채널별 출력부에 입력해 자세에
-            따라 달라지는 정전용량 자체 감지 응답을 예측했습니다. 이후 보정
-            분기가 기본 예측값을 보완하고, 채널별 측정값에서 이를 제거했습니다.
+            정전용량 센서의 경우 다층 퍼셉트론(MLP)이 현재 관절 위치와 속도에서
+            채널별 자체 감지 신호를 예측합니다. 직전 두 시점의 관절 위치와 변화량을 이용해
+            예측값을 보정하고, 이를 각 채널의 측정값에서 뺍니다.
           </p>
         </div>
       </header>
 
       <figure class="figure-panel self-framework-figure">
-        <img
+        <img width="2423" height="1249"
           src="self-detection-assets/capacitive-compensation-framework.png"
           alt="관절 위치와 속도, 공유 MLP, 채널별 출력부, 보정 네트워크로 구성된 정전용량 자체 감지 보상 구조"
           loading="lazy"
         >
         <figcaption>
-          관절 상태 → 기본 자체 감지 응답 예측 → 잔차 보정 → 정전용량 신호 보상
+          현재 관절 상태로 예측하고 최근 움직임으로 보정하는 정전용량 모델
         </figcaption>
+      </figure>
+
+      <div class="cr-explanation">
+        <h3>ToF는 언제 비중을 낮출까?</h3>
+        <p>자세별 기준 거리와 ToF 측정값을 비교해 로봇 자체를 감지했는지 판별합니다.
+          자체 감지로 분류된 ToF 거리가 300 mm 이하이고 보상된 정전용량 거리가 300 mm 이상일 때만
+          ToF의 가중치를 낮춥니다. 정전용량 센서도 가까운 물체에 반응하면 두 거리의 불확실성에 따라 평소처럼 융합합니다.</p>
+      </div>
+      <figure class="figure-panel cr-framework">
+        <a href="research-figures/fusion-framework.png" aria-label="센서별 처리와 융합 구조 확대">
+          <img src="research-figures/fusion-framework.png" width="1862" height="845" alt="현재 관절 상태와 직전 두 시점의 이력으로 정전용량 신호를 보정하고 자세별 ToF 판별 결과에 따라 거리 가중치를 조절하는 구조" loading="lazy">
+        </a>
+        <figcaption>정전용량 보상과 ToF 판별을 거쳐 제어용 거리를 계산하는 과정 · 석사학위논문 그림 3.5</figcaption>
       </figure>
     </section>
 
@@ -227,19 +235,37 @@
           <p>보상 결과</p>
         </div>
         <div>
-          <h2 id="result-title">정전용량<br>신호 보상 결과</h2>
-          <p class="section-subtitle">RMSE 감소 · 분산 감소 · 8채널 보상</p>
+          <h2 id="result-title">자체 감지 보상 결과</h2>
+          <p class="section-subtitle">RB10 · 외부 장애물 없는 반복 동작</p>
           <p class="section-intro">
-            예측 신호가 원신호에 포함된 자세 의존적 자체 감지 응답을 추종하는지
-            확인했습니다. 이를 채널별 측정값에서 제거해 8개 정전용량 센서에서
-            로봇 동작에 따른 신호 변동을 줄였습니다.
+            정전용량 8개 채널에서 보상 전후의 신호를 비교했습니다. 아래 두 감소율은 각 지표의 최댓값입니다.
+            RMSE는 채널별 기준 신호에서 벗어난 정도를 정전용량 센서 출력 단위로 계산했습니다.
           </p>
         </div>
       </header>
 
+      <div class="result-strip self-results">
+        <article>
+          <span>정전용량 · 3번 채널</span>
+          <strong>96.12%</strong>
+          <p>기준선 대비 신호 RMSE 감소율</p>
+        </article>
+        <article>
+          <span>정전용량 · 6번 채널</span>
+          <strong>99.85%</strong>
+          <p>신호 분산 감소율</p>
+        </article>
+        <article>
+          <span>ToF · 3, 4, 6, 7번 채널</span>
+          <strong class="cr-range">0–1.8399%</strong>
+          <p>로봇 자체를 장애물로 분류한 오탐률</p>
+        </article>
+      </div>
+      <p class="cr-source">석사학위논문 표 3.1–3.2 · ToF 오탐률은 네 채널에서 측정한 최솟값과 최댓값입니다.</p>
+
       <figure class="figure-panel self-result-figure">
         <div class="technical-image-scroll">
-          <img
+          <img width="1500" height="1000"
             src="self-detection-assets/capacitive-compensation-result.png"
             alt="8개 정전용량 센서 채널의 원신호, 예측 신호, 보상 신호 비교"
             loading="lazy"
@@ -250,23 +276,25 @@
         </figcaption>
       </figure>
 
-      <div class="result-strip self-results">
-        <article>
-          <span>최대 RMSE 감소율</span>
-          <strong>96.12%</strong>
-          <p>로봇 자체 감지 응답의 예측 오차 감소</p>
-        </article>
-        <article>
-          <span>최대 분산 감소율</span>
-          <strong>99.85%</strong>
-          <p>보상 후 자세 의존적인 신호 변동 감소</p>
-        </article>
-        <article>
-          <span>검증 채널</span>
-          <strong>8</strong>
-          <p>하나의 공유 모델을 통한 채널별 신호 보상</p>
-        </article>
+      <div class="cr-explanation">
+        <h3>외부 물체가 다가오면 어떻게 달라질까?</h3>
+        <p>파란 선은 두 신호를 결합한 최종 거리입니다. 빨간 선은 ToF, 노란 선은 정전용량 센서가 측정한 거리입니다.</p>
       </div>
+      <div class="cr-cases">
+        <figure>
+          <a href="research-figures/fusion-1.png" aria-label="로봇 자체만 감지 그림 확대"><img width="1200" height="750" src="research-figures/fusion-1.png" alt="ToF 거리만 크게 줄고 융합 거리는 약 300 mm에서 유지되는 그래프" loading="lazy"></a>
+          <figcaption><strong>로봇 자체만 감지</strong>ToF가 가까운 로봇 표면을 감지해도 최종 거리는 약 300 mm 아래로 거의 떨어지지 않습니다.</figcaption>
+        </figure>
+        <figure>
+          <a href="research-figures/fusion-2.png" aria-label="정전용량만 외부 물체 감지 그림 확대"><img width="1200" height="750" src="research-figures/fusion-2.png" alt="ToF가 로봇을 보는 동안 정전용량 거리와 융합 거리가 함께 감소하는 그래프" loading="lazy"></a>
+          <figcaption><strong>정전용량만 외부 물체 감지</strong>물체가 ToF 시야 밖에서 다가오면 최종 거리가 정전용량 센서의 측정값에 가까워집니다.</figcaption>
+        </figure>
+        <figure>
+          <a href="research-figures/fusion-3.png" aria-label="두 센서 모두 외부 물체 감지 그림 확대"><img width="1200" height="750" src="research-figures/fusion-3.png" alt="두 센서와 융합 거리 모두 외부 물체의 접근과 이탈을 반영한 그래프" loading="lazy"></a>
+          <figcaption><strong>두 센서 모두 외부 물체 감지</strong>두 센서가 함께 반응해 물체가 다가오면 최종 거리가 줄고 멀어지면 늘어납니다.</figcaption>
+        </figure>
+      </div>
+      <p class="cr-source">석사학위논문 그림 3.10 · 각 그래프를 선택하면 확대해 볼 수 있습니다.</p>
     </section>
 
     <a class="next-project" href="rmpflow-safety-control.html">
@@ -275,7 +303,7 @@
     </a>
 
     <footer class="project-footer">
-      <span>© 2026 Song Youngbin</span>
+      <span>© 2026 Young Bin Song</span>
       <a href="../index.html">Home ↑</a>
     </footer>
   </main>

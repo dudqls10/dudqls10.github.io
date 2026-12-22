@@ -1,0 +1,28 @@
+.sensor-evidence {
+  font-size:14px;
+  color:#526073;
+  margin:10px 0 18px;
+  line-height:1.7;
+  word-break:keep-all;
+}
+.evidence-source {display:inline-block;color:inherit;text-underline-offset:3px}
+.rmse-result {background:#edf3ff}
+.sensor-detail.sensor-detail-index2 .temperature-key-result {
+  grid-template-columns:108px minmax(250px, .95fr) minmax(0,1fr);
+}
+.sensor-detail.sensor-detail-index2 .temperature-key-result > strong {
+  white-space:normal;
+  word-break:keep-all;
+}
+@media(max-width:980px) {
+  .sensor-detail.sensor-detail-index2 .temperature-key-result {
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+}
+.sensor-detail .ema-metric-row > * {padding-inline:6px;white-space:normal;word-break:keep-all}
+@media(max-width:600px) {
+  .sensor-detail .ema-metric-row {grid-template-columns:1.12fr 1fr 1fr .78fr}
+  .sensor-detail .ema-metric-row > * {font-size:11px;padding-inline:2px}
+  .sensor-evidence {font-size:13px}
+}

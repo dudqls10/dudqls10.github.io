@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="근접센서 기반 회피 제어를 Diffusion Policy의 작업 수행에 연결하고, 회피 이후 작업 재개까지 검증한 RB10 실로봇 공동연구.">
+  <meta name="description" content="Interactive Diffusion Policy 공동연구에서 RB10 로봇이 장애물을 피한 뒤 물체 이송을 끝내는 비율은 기존 LPB 63.8%, Recovery-aware LPB 91.3%였습니다. arXiv 논문과 실험 영상을 확인하세요.">
   <title>Interactive Diffusion Policy | 송영빈</title>
   <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/style2-hybrid.css">
+  <link rel="stylesheet" href="../assets/portfolio-hybrid.css">
   <link rel="stylesheet" href="../assets/idp-study.css?v=mobile-9">
   <script src="../assets/idp-study.js?v=common-8" defer></script>
   <link rel="stylesheet" href="../assets/project-consistency.css?v=mobile-2">
+  <link rel="stylesheet" href="../assets/idp-revision.css?v=20261217b">
   <script src="../assets/project-usability.js" defer></script>
 </head>
 <body class="sensor-detail index2-preview portfolio-v2 project-v2 idp-study">
   <a class="study-skip" href="#content">본문으로 건너뛰기</a>
   <main class="project-page sensor-page" id="content">
     <header class="site-header" id="top">
-      <a class="wordmark" href="https://dudqls10.github.io/">SONG YOUNGBIN</a>
+      <a class="wordmark" href="../index.html">Young Bin Song</a>
       <nav class="project-quick-nav" aria-label="페이지 빠른 이동">
         <a href="#context-title">01 Background</a>
         <a href="#system-title">02 System</a>
@@ -29,18 +30,31 @@
 
     <section class="sensor-hero" aria-labelledby="project-title">
       <div class="sensor-hero-copy">
-        <a class="back-link" href="https://dudqls10.github.io/#work">← Portfolio Home</a>
+        <a class="back-link" href="../index.html#research-control-learning">← Portfolio Home</a>
         <p class="eyebrow">ROBOT LEARNING · SYSTEM INTEGRATION</p>
         <h1 id="project-title">Interactive<br>Diffusion Policy</h1>
-        <p class="sensor-hero-tagline">학습 기반 작업 · 근접 회피 · 회피 후 작업 재개</p>
-        <p class="project-lead">기존 근접 회피 제어를 Diffusion Policy의 물체 이송 작업에 연결했습니다. 공동연구 시스템을 RB10에서 실행하고, 장애물 회피 이후에도 작업을 이어가는지 검증했습니다.</p>
+        <nav class="idp-actions" aria-label="Interactive Diffusion Policy 논문 및 프로젝트">
+          <span>IDP</span>
+          <a href="https://arxiv.org/abs/2611.36128" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+          <a href="https://interactive-diffusion-policy.github.io/" target="_blank" rel="noopener">Project page <span aria-hidden="true">↗</span></a>
+        </nav>
+        <p class="sensor-hero-tagline">장애물을 피한 뒤에도 물체 이송을 끝내려면?</p>
+        <p class="project-lead">공동연구팀은 실제 회피와 복귀 데이터를 LPB 학습에 반영해 회피 후 물체 이송 완료율을 기존 LPB 대비 <strong>27.5%p</strong> 높였습니다.</p>
+        <dl class="idp-snapshot" aria-label="회피 후 물체 이송 완료율">
+          <div><dt>무유도</dt><dd>25.0%</dd></div>
+          <div><dt>기존 LPB</dt><dd>63.8%</dd></div>
+          <div><dt>Recovery-aware LPB</dt><dd>91.3%</dd></div>
+        </dl>
+        <p class="idp-sample">회피 후 시작 자세 8개 × 자세별 10회 · 조건별 80회</p>
+        <a class="idp-results-link" href="#results-title">실험 결과 <span aria-hidden="true">↓</span></a>
       </div>
       <aside class="sensor-hero-overview" id="contribution" aria-labelledby="scope-title">
         <p class="overview-eyebrow" id="scope-title">프로젝트 범위</p>
         <dl class="project-overview">
-          <div><dt>연구 상태</dt><dd>IEEE RA-L 제출 · 공동연구</dd></div>
+          <div><dt>공동연구</dt><dd>arXiv 프리프린트 · <time datetime="2026-11-26">2026.11.26</time></dd></div>
           <div><dt>담당 범위</dt><dd>DP–RMPflow–RB10 실행 연동<br>근접센서 기반 회피 제어<br>실로봇 실험·평가·분석 · 논문 작성</dd></div>
-          <div><dt>공동연구 역할</dt><dd>공동 수행: Diffusion Policy<br>팀원 담당: LPB · 회복 데이터 수집</dd></div>
+          <div><dt>공동 수행</dt><dd>Diffusion Policy</dd></div>
+          <div><dt>팀원 담당</dt><dd>LPB 구현·학습·연동, 회복 데이터 수집</dd></div>
           <div><dt>시스템</dt><dd>RB10 · 손목/외부 RGB 카메라 · 근접센서</dd></div>
           <div><dt>기술</dt><dd>ROS 2 · C++ · Python · PyTorch</dd></div>
         </dl>
@@ -58,16 +72,16 @@
     <section class="sensor-section" id="context" aria-labelledby="context-title">
       <header class="sensor-section-head">
         <div class="section-index"><span>01</span><p>RESEARCH BACKGROUND</p></div>
-        <div><h2 id="context-title">근접 회피 제어를<br>학습 기반 작업으로 확장</h2><p class="section-intro">이전 연구에서는 주어진 목표를 추종하면서 근접 장애물을 피하는 제어를 구현했습니다. 이번에는 Diffusion Policy가 생성하는 목표를 연결해, 물체를 집고 옮기는 작업 중에도 회피가 작동하도록 확장했습니다.</p></div>
+        <div><h2 id="context-title">근접 회피 제어를<br>학습 기반 작업으로 확장</h2><p class="section-intro">로봇이 장애물을 피하다가 학습한 경로를 벗어나면 물체를 집거나 옮기는 동작을 이어가기 어렵습니다. 기존 근접 회피 제어를 Diffusion Policy(DP)와 연결하고, RB10이 회피 후에도 작업을 끝낼 수 있는지 실험했습니다.</p></div>
       </header>
-      <figure class="study-setup-figure"><img src="../assets/media/idp/idp-experimental-setup.jpg" alt="손목·외부 카메라와 근접센서를 장착한 RB10. 오른쪽 Pick 위치에서 물체를 집어 왼쪽 Place 위치로 옮기는 실험 셋업." width="1380" height="700" loading="lazy"><figcaption><strong>실험 셋업</strong><span>RB10 · 손목/외부 RGB 카메라 · 로봇 장착 근접센서</span><small>제출 원고 Fig. 6</small></figcaption></figure>
-      <p class="study-reference"><a href="https://dudqls10.github.io/projects/rmpflow-safety-control.html">이전 연구 · Proximity-Based Reactive Motion Control <span aria-hidden="true">↗</span></a></p>
+      <figure class="study-setup-figure"><img src="../assets/media/idp/idp-experimental-setup.jpg" alt="손목·외부 카메라와 근접센서를 장착한 RB10. 오른쪽 Pick 위치에서 물체를 집어 왼쪽 Place 위치로 옮기는 실험 셋업." width="1380" height="700" loading="lazy"><figcaption><strong>실험 셋업</strong><span>RB10 · 손목/외부 RGB 카메라 · 로봇 장착 근접센서</span><small><a href="https://arxiv.org/pdf/2611.36128#page=5" target="_blank" rel="noopener">arXiv · Fig. 6 <span aria-hidden="true">↗</span></a></small></figcaption></figure>
+      <p class="study-reference"><a href="./rmpflow-safety-control.html">이전 연구 · Proximity-Based Reactive Motion Control <span aria-hidden="true">↗</span></a></p>
     </section>
 
     <section class="sensor-section" id="system" aria-labelledby="system-title">
       <header class="sensor-section-head">
         <div class="section-index"><span>02</span><p>SYSTEM & CONTRIBUTION</p></div>
-        <div><h2 id="system-title">정책·회피 제어·로봇을<br>하나의 실행 구조로 연결</h2><p class="section-intro">Diffusion Policy가 말단 목표를 생성하고, RMPflow가 목표 추종과 근접센서 기반 회피를 함께 반영합니다. 회피로 학습 시연에서 벗어난 상태(OOD)에 놓이면, LPB가 정책의 행동 생성을 회복 방향으로 유도합니다.</p></div>
+        <div><h2 id="system-title">정책·회피 제어·로봇을<br>하나의 실행 구조로 연결</h2><p class="section-intro">Diffusion Policy는 손목·외부 RGB 카메라의 영상과 로봇 상태를 바탕으로 로봇 팔의 목표를 정합니다. RMPflow는 이 목표를 따라가면서 로봇에 장착한 정전용량 근접센서로 장애물과의 거리를 측정해 회피 동작을 조절합니다.</p></div>
       </header>
       <figure class="study-runtime" id="architecture" aria-labelledby="runtime-title">
         <div class="runtime-heading"><h3 id="runtime-title">시스템 구성과 담당 범위</h3><span>겹치는 영역은 공동 수행</span></div>
@@ -76,31 +90,46 @@
           <div class="idp-zone idp-zone-team"><span>팀원 담당</span></div>
           <div class="idp-map-card idp-observation"><span class="study-label">OBSERVATION</span><strong>시각·로봇 상태</strong><p>현재 작업 상태 관측</p></div>
           <span class="idp-map-arrow idp-observation-edge" aria-hidden="true">→</span>
-          <div class="idp-map-card idp-policy"><span class="idp-shared-badge">공동 수행</span><strong>Diffusion Policy</strong><p>말단 목표 생성</p></div>
+          <div class="idp-map-card idp-policy"><span class="idp-shared-badge">공동 수행</span><strong>Diffusion Policy</strong><p>목표 명령 · 10 Hz</p></div>
           <span class="idp-map-arrow idp-policy-edge" aria-hidden="true">→</span>
-          <div class="idp-map-card idp-control"><span class="study-label">CONTINUOUS CONTROL</span><strong>RMPflow</strong><p>목표 추종 + 장애물 회피</p></div>
+          <div class="idp-map-card idp-control"><span class="study-label">CONTINUOUS CONTROL</span><strong>RMPflow</strong><p>추종·회피 제어 · 200 Hz</p></div>
           <span class="idp-map-arrow idp-execution-edge" aria-hidden="true">→</span>
           <div class="idp-map-card idp-robot"><span class="study-label">EXECUTION</span><strong>RB10</strong><p>실로봇 동작 실행</p></div>
-          <div class="idp-map-card idp-lpb"><span class="idp-map-owner">RECOVERY GUIDANCE</span><strong>LPB guidance</strong><p>OOD 기반<br>행동 생성 회복 유도</p></div>
+          <div class="idp-map-card idp-lpb"><span class="idp-map-owner">RECOVERY GUIDANCE</span><strong>LPB guidance</strong><p>시연 범위를 벗어나면<br>작업 복귀 유도</p></div>
           <span class="idp-map-arrow idp-guidance-edge" aria-hidden="true">↓</span>
           <div class="idp-map-card idp-sensor"><span class="idp-map-owner">본인 · 회피 입력 연동</span><strong>근접센서</strong><p>거리 피드백</p></div>
           <span class="idp-map-arrow idp-proximity-edge" aria-hidden="true">↑</span>
         </div>
         <div class="runtime-feedback"><span aria-hidden="true">↶</span> 실행 결과 → 다음 시각·로봇 상태 관측</div>
-        <figcaption>실행 결과는 다음 정책 관측에 반영됩니다. RMPflow는 목표 추종과 회피를 계속 함께 반영하며, LPB는 latent OOD cost가 임계값을 넘을 때 DP의 행동 생성을 유도합니다.</figcaption>
+        <figcaption>로봇이 시연 범위를 얼마나 벗어났는지 나타내는 값(OOD cost)이 임계값을 넘으면 Latent Policy Barrier(LPB)가 작업에 복귀할 수 있도록 DP의 행동 생성을 유도합니다. 실제 회피와 작업 재개 궤적은 LPB의 잠재 동역학 모델을 학습하는 데 사용했습니다.</figcaption>
       </figure>
-      <p class="study-team-note"><strong>팀원 담당</strong> LPB의 구현·학습·연동과 회복 데이터 수집은 팀원이 수행했습니다.</p>
+      <p class="study-team-note"><strong>담당 범위</strong> 저는 근접센서 기반 회피 제어와 DP–RMPflow–RB10 연동, 실로봇 실험과 분석을 담당했습니다. DP는 공동으로 작업했고, 팀원은 LPB 구현·학습·연동과 회복 데이터 수집을 맡았습니다.</p>
     </section>
 
     <section class="sensor-section" id="results" aria-labelledby="results-title">
       <header class="sensor-section-head">
         <div class="section-index"><span>03</span><p>REAL-ROBOT VALIDATION</p></div>
-        <div><h2 id="results-title">회피 이후의<br>작업 재개를 검증</h2><p class="section-intro">동적으로 목표 진행을 막는 대표 실험에서 DP+RMPflow는 회피 후 작업을 이어가지 못하고 작업 공간과 충돌했습니다. Recovery-aware LPB를 함께 적용한 공동연구 시스템은 물체를 집어 옮기는 작업을 재개했습니다.</p></div>
+        <div><h2 id="results-title">회피 후 물체 이송<br>완료율 91.3%</h2><p class="section-intro">회피 직후의 자세에서 시작해 물체를 집고 지정한 위치에 놓기까지 마친 비율을 측정했습니다. 기존 LPB의 완료율은 63.8%였고, 실제 회피와 복귀 데이터를 학습에 반영하자 91.3%로 높아졌습니다.</p></div>
       </header>
       <div class="study-evaluation">
-        <div class="evaluation-intro"><span class="study-label">팀 연구 결과 · RECOVERY EVALUATION</span><h3>회피 후 상태에서의<br>작업 완료 성공률</h3><p>동일한 시스템에서 회복 방법을 바꾸어 비교했습니다. 실제 회피 상황을 반영한 데이터로 학습한 Recovery-aware LPB가 가장 높은 성공률을 보였습니다.</p><p class="evaluation-setup"><strong>평가 조건</strong>회피 후 상태를 대표하는 8개 자세<br>자세별 10회 · 조건별 총 80회</p></div>
-        <div class="evaluation-chart"><table class="study-results-table"><caption class="sr-only">회복 방식에 따른 작업 완료 성공률. 제출 원고 Table I.</caption><thead><tr><th scope="col">회복 방식</th><th scope="col">성공률</th></tr></thead><tbody><tr><th scope="row">No Guidance<span>회복 유도 없음</span><div class="chart-track" aria-hidden="true"><i style="--result:25%"></i></div></th><td>25.0<span>%</span></td></tr><tr><th scope="row">LPB<span>기존 checkpoint rollout 데이터</span><div class="chart-track" aria-hidden="true"><i style="--result:63.8%"></i></div></th><td>63.8<span>%</span></td></tr><tr class="result-ours"><th scope="row">Recovery-aware LPB<span>실제 회피·작업 재개 데이터</span><div class="chart-track" aria-hidden="true"><i style="--result:91.3%"></i></div></th><td>91.3<span>%</span></td></tr></tbody></table><p class="chart-source">출처: 제출 원고 Table I · 회피 후 상태에서 시작하는 작업 완료 평가</p></div>
+        <div class="evaluation-intro"><span class="study-label">공동연구 · 정량 평가</span><h3>복귀 방식별<br>물체 이송 완료율</h3><p>같은 RB10에서 복귀 유도 여부와 LPB의 학습 데이터만 바꾸어 비교했습니다.</p><p class="evaluation-setup"><strong>평가 조건</strong>회피 후 상태를 대표하는 8개 자세<br>자세별 10회 · 조건별 총 80회</p></div>
+        <div class="evaluation-chart"><table class="study-results-table"><caption class="sr-only">회피 후 자세에서 시작한 물체 이송 완료율. arXiv 논문 표 I.</caption><thead><tr><th scope="col">복귀 방식</th><th scope="col">완료율</th></tr></thead><tbody><tr><th scope="row">No Guidance<span>복귀 유도 없음</span><div class="chart-track" aria-hidden="true"><i style="--result:25%"></i></div></th><td>25.0<span>%</span></td></tr><tr><th scope="row">LPB<span>학습 중간 단계의 정책 실행 데이터</span><div class="chart-track" aria-hidden="true"><i style="--result:63.8%"></i></div></th><td>63.8<span>%</span></td></tr><tr class="result-ours"><th scope="row">Recovery-aware LPB<span>실제 회피·작업 재개 데이터</span><div class="chart-track" aria-hidden="true"><i style="--result:91.3%"></i></div></th><td>91.3<span>%</span></td></tr></tbody></table><p class="chart-source"><a href="https://arxiv.org/pdf/2611.36128#page=6" target="_blank" rel="noopener">arXiv · Table I <span aria-hidden="true">↗</span></a> · 회피 후 자세에서 시작한 물체 이송 완료율</p></div>
       </div>
+      <section class="idp-scenarios" aria-labelledby="scenarios-title">
+        <span class="study-label">공동연구 · 대표 시연</span>
+        <h3 id="scenarios-title">동적 장애물에 대한 반응</h3>
+        <p>작업 도중 이동 경로가 계속 막히는 상황과 장애물이 갑자기 나타나는 상황을 비교했습니다. 두 시연 모두 IDP는 장애물을 피하고 물체 이송을 마쳤습니다.</p>
+        <table>
+          <caption class="sr-only">제어 방식별 동적 장애물 시연 결과</caption>
+          <thead><tr><th scope="col">제어 방식</th><th scope="col">지속적인 경로 차단</th><th scope="col">돌발 장애물</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DP + Stop</th><td>시간 초과</td><td>시간 초과</td></tr>
+            <tr><th scope="row">DP + RMPflow</th><td>작업 공간 내 구조물과 충돌</td><td>물체를 놓침</td></tr>
+            <tr><th scope="row">IDP</th><td>작업 완료</td><td>작업 완료</td></tr>
+          </tbody>
+        </table>
+        <p class="chart-source"><a href="https://arxiv.org/pdf/2611.36128#page=7" target="_blank" rel="noopener">arXiv · Fig. 9 <span aria-hidden="true">↗</span></a> · 동일한 근접센서를 사용한 두 대표 사례</p>
+      </section>
       <figure class="study-sequence" aria-labelledby="sequence-title">
         <div class="sequence-top"><h3 id="sequence-title">통합 실험의 실행 장면</h3><span>통합 데모 발췌 · 원본 영상 시각</span></div>
         <div class="sequence-grid">
@@ -108,38 +137,53 @@
           <div><img src="../assets/media/idp/idp-sequence-avoidance.jpg" alt="외부에서 접근하는 막대 끝 장애물을 로봇이 피하는 장면" width="1280" height="720" loading="lazy"><div class="sequence-caption"><span class="sequence-number">02</span><div><h4>장애물 접근 → 회피</h4><p>근접센서 입력으로 동작을 조정</p></div><time>02:26</time></div></div>
           <div><img src="../assets/media/idp/idp-sequence-resume.jpg" alt="회피와 회복 이후 로봇이 물체를 집어 들어 작업을 재개한 장면" width="1280" height="720" loading="lazy"><div class="sequence-caption"><span class="sequence-number">03</span><div><h4>회복 후 작업 재개</h4><p>물체를 집어 들어 이송을 이어감</p></div><time>02:36</time></div></div>
         </div>
-        <figcaption>공동연구 시스템의 실행 장면 · 시각은 하단 전체 제출 영상 기준입니다.</figcaption>
+        <figcaption>공동연구 시스템의 실행 장면 · 시각은 아래 전체 영상 기준입니다.</figcaption>
       </figure>
     </section>
 
     <section class="sensor-section" id="submission" aria-labelledby="submission-title">
       <header class="sensor-section-head">
         <div class="section-index"><span>04</span><p>VIDEO & RESOURCES</p></div>
-        <div><h2 id="submission-title">공동연구 전체 영상과<br>제출 자료</h2><p class="section-intro">근접센서와 회피 제어부터 회복 적용 비교, 통합 실험까지 담은 3분 12초 제출 영상입니다. 주요 비교 구간은 아래 버튼으로 바로 확인할 수 있습니다.</p></div>
+        <div><h2 id="submission-title">실험 영상과<br>공동연구 자료</h2><p class="section-intro">같은 회피 제어기에 깊이 카메라와 근접센서의 측정값을 각각 입력했습니다. 시야가 열린 상황에서는 두 방식 모두 장애물을 피했습니다. 로봇 팔이 시야를 가리거나 투명 유리가 놓인 장면에서는 근접센서를 사용한 로봇만 장애물을 피했습니다.</p></div>
       </header>
       <div class="study-submission">
         <figure class="study-video-figure">
-          <video id="submission-video" muted playsinline controls preload="none" poster="../assets/media/idp/idp-submission-poster.jpg" tabindex="0" aria-label="근접센서, 회피 제어, 회복 비교와 통합 실험을 포함한 공동연구 전체 제출 영상">
+          <video id="submission-video" muted playsinline controls preload="none" poster="../assets/media/idp/idp-submission-poster.jpg" tabindex="0" aria-label="근접센서, 회피 제어, 회복 비교와 통합 실험을 포함한 공동연구 전체 실험 영상">
             <source src="../assets/media/idp/idp-submission.mp4" type="video/mp4">
-            <a href="../assets/media/idp/idp-submission.mp4">전체 제출 영상 다운로드</a>
+            <a href="../assets/media/idp/idp-submission.mp4">전체 실험 영상 다운로드</a>
           </video>
           <figcaption><p>센서·회피 제어 → 회복 적용 비교 → 통합 실험</p><span>3분 12초 · 장면별 배속은 영상 내 표기</span></figcaption>
         </figure>
         <nav class="submission-chapters" aria-label="전체 영상 주요 구간">
           <span>주요 구간 바로 보기</span>
-          <button type="button" data-video-time="110" data-label="회복 적용 비교" aria-controls="submission-video"><time>01:50</time> 회복 적용 비교 <span aria-hidden="true">↗</span></button>
-          <button type="button" data-video-time="137" data-label="반복 회피·작업 재개" aria-controls="submission-video"><time>02:17</time> 반복 회피·작업 재개 <span aria-hidden="true">↗</span></button>
+          <button type="button" data-video-time="45" data-label="일반 돌발 장애물" aria-controls="submission-video"><time datetime="PT45S">00:45</time> 일반 돌발 장애물 <span aria-hidden="true">↗</span></button>
+          <button type="button" data-video-time="57" data-label="로봇에 의한 시야 가림" aria-controls="submission-video"><time datetime="PT57S">00:57</time> 로봇에 의한 시야 가림 <span aria-hidden="true">↗</span></button>
+          <button type="button" data-video-time="69" data-label="투명 유리" aria-controls="submission-video"><time datetime="PT69S">01:09</time> 투명 유리 <span aria-hidden="true">↗</span></button>
+          <button type="button" data-video-time="86" data-label="회복 데이터 수집" aria-controls="submission-video"><time datetime="PT86S">01:26</time> 회복 데이터 수집 <span aria-hidden="true">↗</span></button>
+          <button type="button" data-video-time="110" data-label="복귀 유도 전후" aria-controls="submission-video"><time datetime="PT110S">01:50</time> 복귀 유도 전후 <span aria-hidden="true">↗</span></button>
+          <button type="button" data-video-time="137" data-label="통합 실험" aria-controls="submission-video"><time datetime="PT137S">02:17</time> 통합 실험 <span aria-hidden="true">↗</span></button>
         </nav>
-        <p class="submission-comparison-note">01:50 비교 구간 · 왼쪽: DP + RMPflow · 오른쪽: Recovery-aware LPB 추가</p>
+        <p class="submission-comparison-note">01:50부터 왼쪽은 DP + RMPflow, 오른쪽은 Recovery-aware LPB를 추가한 결과입니다.</p>
         <p id="submission-status" class="sr-only" aria-live="polite" role="status"></p>
       </div>
       <div class="study-resources" aria-labelledby="resources-title">
-      <div><span class="study-label">PAPER &amp; RESOURCES</span><h3 id="resources-title">Interactive Diffusion Policy</h3><p>Safe Reactive Avoidance through Proximity Sensing<br class="desktop-break"> in Human-Robot Shared Environments</p><span class="resource-status">Submitted to IEEE Robotics and Automation Letters</span></div>
-      <div class="resource-links"><a href="../assets/media/idp/idp-submission.mp4" target="_blank" rel="noopener"><span>전체 제출 영상 <small>03:12</small></span><b aria-hidden="true">↗</b></a><a href="https://github.com/Bookjean/interactive_diffusion_policy" target="_blank" rel="noopener"><span>프로젝트 코드 <small>GitHub</small></span><b aria-hidden="true">↗</b></a></div>
-    </div>
+        <div>
+          <span class="study-label">PAPER &amp; RESOURCES</span>
+          <h3 id="resources-title" lang="en">Interactive Diffusion Policy: Safe Reactive Avoidance through Proximity Sensing in Human-Robot Shared Environments</h3>
+          <p lang="en">Yeong Gwang Son, Hyunchang Kang, <strong>Youngbin Song</strong>, Hyunjoon Cho, Hyouk Ryeol Choi</p>
+          <span class="resource-status">arXiv 프리프린트 · <time datetime="2026-11-26">2026.11.26</time></span>
+        </div>
+        <div class="resource-links">
+          <a href="https://arxiv.org/abs/2611.36128" target="_blank" rel="noopener"><span>논문 보기 <small>arXiv:2611.36128</small></span><b aria-hidden="true">↗</b></a>
+          <a href="https://interactive-diffusion-policy.github.io/" target="_blank" rel="noopener"><span>공식 프로젝트 <small>Project page</small></span><b aria-hidden="true">↗</b></a>
+          <a href="../assets/media/idp/idp-submission.mp4" target="_blank" rel="noopener"><span>전체 실험 영상 <small>03:12</small></span><b aria-hidden="true">↗</b></a>
+          <a href="https://github.com/Bookjean/interactive_diffusion_policy" target="_blank" rel="noopener"><span>공동연구 저장소 <small>GitHub</small></span><b aria-hidden="true">↗</b></a>
+          <a href="https://github.com/Bookjean/interactive_diffusion_policy/blob/main/rb10_eval_real_robot.py" target="_blank" rel="noopener"><span>RB10 평가 코드 <small>Python</small></span><b aria-hidden="true">↗</b></a>
+        </div>
+      </div>
     </section>
-    <a class="next-project" href="https://dudqls10.github.io/projects/undergraduate-projects.html"><span>NEXT PROJECT</span><strong>Undergraduate Projects →</strong></a>
-    <footer><span>© 2026 Song Youngbin</span><a href="https://dudqls10.github.io/">Home ↑</a></footer>
+    <a class="next-project" href="./undergraduate-projects.html"><span>NEXT PROJECT</span><strong>Undergraduate Projects →</strong></a>
+    <footer><span>© 2026 Young Bin Song</span><a href="../index.html">Home ↑</a></footer>
   </main>
 </body>
 </html>

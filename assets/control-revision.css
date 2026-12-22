@@ -1,0 +1,216 @@
+/* Thesis figures and experiment summaries on the sensing and control pages. */
+.control-revision .sensor-hero-copy { container-type: inline-size; min-width: 0; }
+.portfolio-v2.project-v2.control-revision .sensor-hero h1 {
+  font-size: clamp(32px, 12.4cqi, 88px);
+  line-height: 1.03;
+  word-break: normal;
+}
+.control-revision :is(.cr-explanation, .cr-source, .cr-cases, .cr-table, .cr-related) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -.015em;
+  line-height: 1.7;
+}
+.control-revision a.cr-link {
+  color: var(--blue-dark);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #bbc8f5;
+  text-underline-offset: .23em;
+}
+.control-revision a.cr-link:hover { text-decoration-color: currentColor; }
+.control-revision .cr-explanation { margin: clamp(42px, 6vw, 80px) 0 26px; }
+.control-revision .cr-explanation h3 {
+  font-weight: 640;
+  font-size: clamp(23px, 2.6vw, 32px);
+  letter-spacing: -.04em;
+  line-height: 1.32;
+  margin: 0 0 .5em;
+}
+.control-revision .cr-explanation p, .control-revision .cr-related p {
+  font-size: clamp(15px, 1.4vw, 17px);
+  color: #4a5460;
+  margin: 0;
+  max-width: 56em;
+  line-height: 1.8;
+}
+.control-revision .cr-framework a,
+.control-revision .cr-cases a { display: block; cursor: zoom-in; }
+.control-revision .cr-framework img, .control-revision .cr-cases img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+}
+.control-revision .cr-framework a { background: white; padding: clamp(8px, 2vw, 26px); }
+.control-revision .cr-plane img { max-width: 750px; }
+.control-revision .cr-source + .rmp-tg-framework-figure { margin-top: clamp(32px, 5vw, 64px); }
+.control-revision .cr-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--project-media-gap, 20px);
+}
+.control-revision .cr-cases figure {
+  margin: 0;
+  background: var(--white);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--project-card-radius, 12px);
+}
+.control-revision .cr-cases figcaption {
+  padding: 17px 19px 20px;
+  border-top: 1px solid var(--line);
+  color: #515b66;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.control-revision .cr-cases strong {
+  display: block;
+  font-size: clamp(16px, 1.55vw, 19px);
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: -.025em;
+}
+.control-revision .cr-source { color: #596373; font-size: 13px; margin: 14px 0 0; }
+.control-revision .self-results strong { color: var(--blue-dark); white-space: nowrap; }
+.control-revision .self-results p { font-size: 14px; }
+.control-revision .self-results span { font-size: 12px; line-height: 1.6; letter-spacing: -.01em; }
+.control-revision .cr-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.45vw, 17px);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.control-revision .cr-table caption { text-align: left; margin: 0 0 16px; font-weight: 670; font-size: 1.14em; }
+.control-revision .cr-table :is(th, td) {
+  padding: 1em 1.3em;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: normal;
+  line-height: 1.4;
+}
+.control-revision .cr-table th:first-child { text-align: left; }
+.control-revision .cr-table th { font-weight: 550; }
+.control-revision .cr-table thead th { background: #f6f7fa; font-size: .92em; color: #4c5766; }
+.control-revision .cr-table td:last-child { color: var(--blue-dark); font-weight: 680; }
+.control-revision .cr-table tfoot { background: var(--blue-soft); font-weight: 660; }
+.control-revision .cr-times { margin:22px 0 0; border-block:1px solid var(--line); padding:0 0 2px; }
+.control-revision .cr-times[open] { padding-bottom:20px; }
+.control-revision .cr-times summary { padding:17px 0; font-weight:650; color:var(--blue-dark); cursor:pointer; }
+.control-revision .cr-path { margin:0; display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:16px 24px; }
+.control-revision .cr-path img { display:block; width:100%; height:auto; cursor:zoom-in; }
+.control-revision .cr-path figcaption { grid-column:1 / -1; margin-top:0; }
+.control-revision .cr-related {
+  margin-top: 32px;
+  padding: 6px 0 6px clamp(15px, 2vw, 26px);
+  border-left: 3px solid var(--blue);
+}
+.control-revision .cr-related a { display: inline-block; margin-top: 10px; }
+
+/* Paired recordings share a single timeline for each approach. */
+.cr-trials {
+  margin: 0 0 clamp(38px, 5vw, 64px);
+  word-break: keep-all;
+}
+.cr-trial-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.cr-trial-head h3 {
+  margin: 0;
+  padding: 10px 0 17px;
+  font-size: clamp(23px, 2.5vw, 31px);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.045em;
+}
+.cr-trial-tabs:not([hidden]) {
+  display: flex;
+  align-self: stretch;
+  gap: clamp(20px, 3vw, 42px);
+}
+.cr-trial-tabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  margin: 0 0 -1px;
+  padding: 9px 0 12px;
+  font: inherit;
+  font-size: clamp(14px, 1.35vw, 16px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  color: #626d7b;
+  cursor: pointer;
+}
+.cr-trial-tabs button:is(:hover, :focus-visible) { color: var(--blue-dark); }
+.cr-trial-tabs button[aria-selected="true"] { color: var(--blue); border-color: currentColor; }
+.cr-trials figure { margin: 0; }
+.cr-trial-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  font-size: clamp(13px, 1.4vw, 16px);
+  line-height: 1.45;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  border-radius: var(--project-card-radius) var(--project-card-radius) 0 0;
+  overflow: hidden;
+}
+.cr-trial-labels span { background: #f1f3f6; color: #475364; padding: .8em 0; }
+.cr-trial-labels span + span { background: var(--blue-soft); color: var(--blue-dark); }
+.cr-trials video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1920 / 748;
+  border-radius: 0 0 var(--project-card-radius) var(--project-card-radius);
+  background: #161b24;
+}
+.cr-trials figcaption {
+  font-size: clamp(14px, 1.35vw, 16px);
+  letter-spacing: -.015em;
+  color: #4a5460;
+  line-height: 1.7;
+  margin-top: 14px;
+}
+.cr-trials [data-trial-panel] + [data-trial-panel]:not(.is-active) { margin-top: 28px; }
+@media (max-width: 850px) {
+  .cr-trial-head { display: block; margin-bottom: 14px; }
+  .cr-trial-head h3 { padding: 0 0 12px; }
+  .cr-trial-tabs:not([hidden]) { justify-content: space-between; gap: 6px; }
+  .cr-trial-tabs button { min-height: 44px; padding: 9px 0; font-size: clamp(12px, 3.4vw, 15px); }
+}
+@media (max-width: 365px) {
+  .cr-trial-tabs:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 15px; }
+}
+@media (max-width: 800px) {
+  .control-revision .cr-path { grid-template-columns:1fr; }
+  .control-revision .cr-cases { grid-template-columns: 1fr; }
+  .control-revision .rmpflow-page .cr-cases figure { display: grid; grid-template-columns: 40% 1fr; align-items: center; }
+  .control-revision .rmpflow-page .cr-cases figcaption { border: 0; padding: 14px; }
+  .control-revision .self-results { grid-template-columns: 1fr; }
+  .control-revision .self-results > article { padding: 20px 6px; }
+  .control-revision .self-results > article + article { border-left: 0; border-top: 1px solid var(--line); }
+  .control-revision .self-results span { margin-bottom: 10px; }
+  .control-revision .self-results p { margin-top: 9px; }
+  .control-revision .cr-table :is(th,td) { padding: 1em .52em; }
+}
+@media (max-width: 520px) {
+  .portfolio-v2.project-v2.control-revision .sensor-section-head h2 {
+    font-size: clamp(28px, 8vw, 39px);
+    word-break: keep-all;
+  }
+  .control-revision .cr-table { font-size: 13px; }
+  .control-revision .cr-table thead th { font-size: 12px; }
+  .control-revision .rmpflow-page .cr-cases figcaption { font-size: 13px; line-height: 1.55; }
+  .control-revision .rmpflow-page .cr-cases strong { font-size: 15px; }
+}
