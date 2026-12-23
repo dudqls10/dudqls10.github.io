@@ -1,0 +1,55 @@
+/* Merged proximity sensing project */
+.combined-edition .hw-hero h1 {font-size:clamp(37px,4.5vw,81px);letter-spacing:-.055em;line-height:1.02;}
+.combined-edition .hw-actions {flex-wrap:wrap;}
+.combined-overview {padding-bottom:clamp(32px,5vw,70px);}
+.combined-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--hw-rule);margin-bottom:30px;}
+.combined-stats>div {display:grid;gap:8px;padding:24px 20px;border-right:1px solid var(--hw-rule);}
+.combined-stats>div:last-child {border-right:0;}
+.combined-stats strong {font-family:var(--font-display);font-size:clamp(26px,3vw,44px);font-weight:660;line-height:1.1;color:#1749c6;letter-spacing:-.04em;}
+.combined-stats span,.combined-note {font-size:14px;color:#526179;line-height:1.6;word-break:keep-all;}
+.combined-overview .pcb-system-architecture {margin:0;}
+.combined-note {margin:12px 0 0;}
+.combined-stack {margin:28px 0 42px;}
+.combined-stack .tech-chapter {margin:0;padding:0;border:0;}
+.combined-stack .figure-panel {max-width:100%;margin:18px 0 0;}
+.combined-stack .configuration-window img {width:100%;max-height:430px;object-fit:contain;}
+.combined-figure22-layout {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:22px;padding:22px;}
+.combined-figure22 .figure22-image {display:block;min-width:0;background:#fff;}
+.combined-figure22 .figure22-image img {display:block;width:100%;height:auto;}
+.figure22-components table {border-collapse:collapse;width:100%;font-size:13px;line-height:1.4;text-align:left;}
+.figure22-components th,.figure22-components td {border-bottom:1px solid #dce4ef;padding:9px 7px;}
+.figure22-components th {background:#f2f5f9;font-weight:650;}
+.figure22-components td:first-child {font-family:var(--font-mono);font-size:12px;color:#3156a4;}
+@media(max-width:900px){.combined-figure22-layout {grid-template-columns:minmax(0,1fr);padding:16px;gap:12px;}}
+@media(max-width:420px){.figure22-components table {font-size:11px;}.figure22-components th,.figure22-components td {padding:7px 3px;}}
+.combined-mounting .mounting-figure>img {width:100%;max-height:470px;object-fit:contain;}
+.combined-edition .combined-sensor-tests {padding:0;margin:42px 0 0;border:0;}
+.combined-sensor-tests .asic-test-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:25px;}
+.combined-sensor-tests .asic-test-card {display:flex;flex-direction:column;min-width:0;margin:0;padding:22px;border:1px solid #dce4ef;border-radius:14px;background:#fff;}
+.combined-sensor-tests .asic-test-card header {min-height:104px;}
+.combined-sensor-tests .asic-test-card .hw-kicker {font-size:12px;margin-bottom:9px;}
+.combined-sensor-tests .asic-test-card h4 {margin:0;color:var(--ink);font-size:clamp(19px,1.8vw,27px);font-weight:650;line-height:1.35;letter-spacing:-.04em;}
+.combined-sensor-tests .asic-test-condition {font-size:13px!important;margin-top:9px;line-height:1.5;color:#526179;}
+.asic-test-plot {display:block;width:100%;height:auto;overflow:visible;margin:12px 0 8px;font-family:var(--font-body);}
+.asic-test-metrics {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;border-top:1px solid #dce4ef;padding-top:16px;margin-top:auto;}
+.asic-test-metrics>div {display:grid;gap:6px;}
+.asic-test-metrics span {font-size:12px;line-height:1.5;color:#526179;}
+.asic-test-metrics strong {font-size:clamp(17px,2vw,27px);color:#1749c6;letter-spacing:-.035em;font-weight:660;line-height:1.2;overflow-wrap:normal;}
+.combined-sensor-tests .asic-test-card figcaption {font-size:13px;line-height:1.65;color:#526179;margin-top:14px;}
+@media(max-width:900px){.combined-sensor-tests .asic-test-grid {grid-template-columns:minmax(0,1fr);gap:16px;}.combined-sensor-tests .asic-test-card header {min-height:0;}.combined-sensor-tests .asic-test-card {padding:15px;}}
+.combined-edition .combined-subheading {margin:26px 0 20px;}
+.combined-subindex {display:inline-block;margin-right:16px;color:#315cff;font:550 13px/1.3 var(--font-mono);vertical-align:middle;}
+.combined-edition .processing-overview {grid-template-columns:repeat(4,minmax(0,1fr));}
+.combined-edition .pcb-specifications {margin:35px 0;}
+.combined-framework {margin:30px 0 45px;}
+.combined-framework .fusion-framework-panel {margin:0;max-width:100%;}
+.combined-framework .fusion-framework-image {height:auto;max-height:none;aspect-ratio:auto;}
+.combined-framework .fusion-framework-image img {width:100%;max-height:580px;object-fit:contain;}
+.combined-calibration .combined-flow {display:flex;justify-content:center;align-items:center;gap:18px;padding:22px;border:1px solid #dce4f0;background:#f5f8fd;margin-top:18px;}
+.combined-flow>div {flex:1;text-align:center;background:white;border:1px solid #cfdaeb;padding:20px 12px;line-height:1.6;font-size:14px;color:#344969;}
+.combined-flow>span {color:#315cff;font-size:24px;}
+.combined-edition .combined-fusion-results {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;}
+.combined-edition .combined-fusion-results>* {grid-column:1/-1;}
+.combined-integration .live-sensor-output {margin:30px 0 48px;}
+@media(max-width:720px){.combined-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.combined-stats>div:nth-child(2){border-right:0;}.combined-stats>div:nth-child(-n+2){border-bottom:1px solid var(--hw-rule);}.combined-stats>div{padding:18px 12px;}.combined-calibration .combined-flow{flex-direction:column;align-items:stretch;gap:8px;}.combined-flow>span{text-align:center;transform:rotate(90deg);}.combined-stack{margin-bottom:28px;}}
+@media(max-width:720px){.combined-edition .processing-overview {grid-template-columns:1fr;}}

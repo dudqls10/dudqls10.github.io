@@ -3,264 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" href="module-design.png" as="image">
+  <link rel="preload" href="board-renders/trio.png" as="image">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../assets/style2-hybrid.css">
-  <script src="../assets/site.js" defer></script>
+
+
+  <link rel="stylesheet" href="../assets/portfolio-hybrid.css">
+  <script src="../assets/portfolio-site.js?v=20261217" defer></script>
   <title>Robot-Mounted Proximity Sensing System | 송영빈</title>
   <meta
     name="description"
-    content="모듈형 하드웨어, 안정화된 거리 추정, 불확실성 기반 센서 융합을 하나로 구성하고 세 종류의 로봇에 적용한 근접센서 시스템입니다."
+    content="정전용량·ToF 기반 로봇 장착형 근접센서 시스템. PCB·기구 설계부터 신호 처리, 거리 융합 및 실제 로봇 적용까지."
   >
   <link rel="shortcut icon" href="../favicon.svg">
   <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/project-consistency.css?v=mobile-2">
   <script src="../assets/project-usability.js" defer></script>
+  <link rel="stylesheet" href="../assets/sensor-results.css">
+  <link rel="stylesheet" href="../assets/sensor-hardware.css">
+  <script src="../assets/sensor-hardware.js" defer></script>
+  <link rel="stylesheet" href="../assets/pcb-showcase.css">
+  <script src="../assets/pcb-showcase.js" defer></script>
+  <link rel="stylesheet" href="../assets/proximity-combined.css">
 </head>
-<body class="sensor-detail sensor-detail-index2 sensor-layout-compact index2-preview portfolio-v2 project-v2">
+<body class="sensor-detail sensor-detail-index2 sensor-layout-compact index2-preview portfolio-v2 project-v2 hw-edition pcb-edition combined-edition">
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <main id="main-content" class="project-page sensor-page">
     <header class="site-header">
-      <a class="wordmark" href="../index.html">SONG YOUNGBIN</a>
+      <a class="wordmark" href="../index.html">Young Bin Song</a>
       <nav class="project-quick-nav" aria-label="페이지 빠른 이동">
-        <a href="#hardware-title">01 Hardware</a>
-        <a href="#fusion-title">02 Processing</a>
+        <a href="#hardware-title">01 하드웨어</a>
+        <a href="#fusion-title">02 신호 처리</a>
+        <a href="#mount-title">03 로봇 적용</a>
       </nav>
     </header>
 
-    <section class="sensor-hero" aria-labelledby="project-title">
-      <div class="sensor-hero-copy">
-        <a class="back-link" href="../index.html#work">← Portfolio Home</a>
-        <p class="eyebrow">로봇 장착형 근접센서 시스템</p>
-        <h1 id="project-title">Robot-Mounted<br>Proximity Sensing<br>System</h1>
-        <p class="sensor-hero-tagline">
-          모듈형 하드웨어 · 신호 처리 · 거리 융합
-        </p>
-        <p class="project-lead">
-          정전용량 센서와 ToF 센서를 하나의 센서 모듈에 통합했습니다.
-          로봇별 지지부만 교체해 동일한 센서 구조를 Indy7, UR10, RB10에 적용하고,
-          모듈형 하드웨어부터 신호 안정화, 비선형 거리 보정, 불확실성 기반 센서
-          융합까지 하나의 로봇 장착형 센서 시스템으로 구성했습니다.
-        </p>
-      </div>
-
-      <aside class="sensor-hero-overview" aria-labelledby="scope-title">
-        <p id="scope-title" class="overview-eyebrow">프로젝트 범위</p>
-        <dl class="project-overview">
-          <div>
-            <dt>담당 범위</dt>
-            <dd>
-              센서 PCB 및 임베디드 전자회로 · 모듈형 센서 구조 · 신호 처리 프레임워크
-            </dd>
-          </div>
-          <div>
-            <dt>시스템</dt>
-            <dd>FDC2214 · ToF · STM32F722RET · I2C · CAN</dd>
-          </div>
-          <div>
-            <dt>적용 및 검증</dt>
-            <dd>Indy7 · UR10 · RB10 적용 · 20–300 mm 거리 평가</dd>
-          </div>
-          <div>
-            <dt>기술</dt>
-            <dd>Altium Designer · Autodesk Inventor · Embedded C/C++ · Python</dd>
-          </div>
-          <div>
-            <dt>GitHub</dt>
-            <dd><a class="project-repo-link" href="https://github.com/dudqls10/STM32-embedded-Algorithm" target="_blank" rel="noopener">STM32-embedded-Algorithm ↗</a></dd>
-          </div>
-        </dl>
-      </aside>
-    </section>
-
-    <figure class="sensor-hero-visual architecture-hero">
-      <div class="hero-visual-index" aria-hidden="true">SYSTEM</div>
-      <img
-        src="module-design.png"
-        alt="센서 모듈, 커넥터 조립체, 로봇별 지지부로 구성된 근접센서 시스템의 분해도"
-      >
-      <figcaption>
-        <span>분리형 센서·커넥터 모듈</span>
-        <span>교체 가능한 로봇별 지지부</span>
-      </figcaption>
-    </figure>
-
-    <section class="sensor-section hardware-section" aria-labelledby="hardware-title">
-      <header class="sensor-section-head">
-        <div class="section-index">
-          <span>01</span>
-          <p>모듈형 하드웨어</p>
-        </div>
-        <div>
-          <h2 id="hardware-title">모듈형 하드웨어 설계</h2>
-          <p class="section-subtitle">PCB · 센싱 구조 · 장착 구조</p>
-          <p class="section-intro">
-            정전용량 센서, ToF, MCU, 전원 및 장착 기능을 유지보수 가능한 모듈로
-            분리했습니다. 이를 통해 전체 센서 시스템을 다시 설계하지 않고도 개별
-            구성요소를 조립·교체하거나 다른 로봇에 맞게 변경할 수 있도록 했습니다.
-          </p>
-        </div>
-      </header>
-
-      <article class="tech-chapter pcb-chapter" aria-labelledby="pcb-title">
-        <header class="chapter-head">
-          <span>01—1</span>
-          <div>
-            <p>전기적 구성</p>
-            <h3 id="pcb-title">PCB 및 임베디드 전자회로</h3>
-          </div>
-          <p>
-            정전용량 측정, 중앙 ToF 인터페이스, MCU 기반 데이터 수집, 전원 변환,
-            CAN 통신을 각각의 기능 블록으로 구성했습니다.
-          </p>
-        </header>
-
-        <div class="pcb-document-gallery" aria-label="센서 시스템 회로도와 PCB artwork">
-          <header class="pcb-gallery-head">
-            <div>
-              <p>Implementation Evidence</p>
-              <h4>보드 구현 상세</h4>
-            </div>
-            <span>썸네일을 누르면 원본 PDF가 열립니다</span>
-          </header>
-          <article class="pcb-document-set">
-            <header>
-              <span>01</span>
-              <div>
-                <p>Capacitive sensing</p>
-                <h4>ADC 센싱 회로</h4>
-              </div>
-              <p>FDC2214 정전용량 측정 · 전원 · Active Shield</p>
-            </header>
-            <div class="pcb-document-grid">
-              <figure class="pcb-document-card">
-                <a class="pcb-document-media" href="pcb-assets/adc-schematic.pdf" target="_blank" rel="noopener" aria-label="ADC 회로도 원본 PDF 열기">
-                  <img src="pcb-assets/adc-schematic.png" alt="FDC2214 정전용량 측정과 Active Shield를 포함한 ADC 회로도" loading="lazy">
-                  <span>원본 PDF ↗</span>
-                </a>
-                <figcaption><span>Schematic</span><strong>센싱 및 신호 조절 회로</strong></figcaption>
-              </figure>
-              <figure class="pcb-document-card pcb-artwork-card">
-                <a class="pcb-document-media" href="pcb-assets/adc-artwork.pdf" target="_blank" rel="noopener" aria-label="ADC PCB artwork 원본 PDF 열기">
-                  <img src="pcb-assets/adc-artwork.png" alt="센싱 전극과 회로부가 배치된 ADC PCB artwork" loading="lazy">
-                  <span>원본 PDF ↗</span>
-                </a>
-                <figcaption><span>PCB Artwork</span><strong>센싱 전극과 회로부 배치</strong></figcaption>
-              </figure>
-            </div>
-          </article>
-
-          <article class="pcb-document-set pcb-document-set-balanced">
-            <header>
-              <span>02</span>
-              <div>
-                <p>Direct ranging</p>
-                <h4>ToF 인터페이스</h4>
-              </div>
-              <p>VL53L1CX 거리 측정 · I2C 인터페이스</p>
-            </header>
-            <div class="pcb-document-grid">
-              <figure class="pcb-document-card">
-                <a class="pcb-document-media" href="pcb-assets/tof-schematic.pdf" target="_blank" rel="noopener" aria-label="ToF 회로도 원본 PDF 열기">
-                  <img src="pcb-assets/tof-schematic.png" alt="VL53L1CX ToF 센서와 I2C 연결을 나타낸 회로도" loading="lazy">
-                  <span>원본 PDF ↗</span>
-                </a>
-                <figcaption><span>Schematic</span><strong>ToF 거리 입력 회로</strong></figcaption>
-              </figure>
-              <figure class="pcb-document-card pcb-artwork-card">
-                <a class="pcb-document-media" href="pcb-assets/tof-artwork.pdf" target="_blank" rel="noopener" aria-label="ToF PCB artwork 원본 PDF 열기">
-                  <img src="pcb-assets/tof-artwork.png" alt="ToF 센서와 I2C 배선이 배치된 PCB artwork" loading="lazy">
-                  <span>원본 PDF ↗</span>
-                </a>
-                <figcaption><span>PCB Artwork</span><strong>ToF 센서 및 배선 배치</strong></figcaption>
-              </figure>
-            </div>
-          </article>
-
-          <article class="pcb-document-set">
-            <header>
-              <span>03</span>
-              <div>
-                <p>Embedded control</p>
-                <h4>MCU 및 전원 회로</h4>
-              </div>
-              <p>데이터 수집 · 전원 변환 · CAN 통신</p>
-            </header>
-            <div class="pcb-document-grid">
-              <figure class="pcb-document-card">
-                <a class="pcb-document-media" href="pcb-assets/mcu-schematic.pdf" target="_blank" rel="noopener" aria-label="MCU 및 전원 회로도 원본 PDF 열기">
-                  <img src="pcb-assets/mcu-schematic.png" alt="MCU, 전원 변환, CAN 통신과 인터페이스를 포함한 회로도" loading="lazy">
-                  <span>원본 PDF ↗</span>
-                </a>
-                <figcaption><span>Schematic</span><strong>제어·전원·통신 회로</strong></figcaption>
-              </figure>
-              <figure class="pcb-document-card pcb-artwork-card">
-                <a class="pcb-document-media" href="pcb-assets/mcu-artwork.pdf" target="_blank" rel="noopener" aria-label="MCU 및 전원 PCB artwork 원본 PDF 열기">
-                  <img src="pcb-assets/mcu-artwork.png" alt="MCU, 전원 및 통신 회로가 배치된 PCB artwork" loading="lazy">
-                  <span>원본 PDF ↗</span>
-                </a>
-                <figcaption><span>PCB Artwork</span><strong>제어·전원·통신 보드 배치</strong></figcaption>
-              </figure>
-            </div>
-          </article>
-        </div>
-
-        <section class="pcb-specifications" aria-labelledby="pcb-spec-title">
-          <header class="pcb-spec-head">
-            <div>
-              <p>Board Specifications</p>
-              <h4 id="pcb-spec-title">보드별 핵심 사양</h4>
-            </div>
-            <span>Implemented Hardware</span>
-          </header>
-          <div class="pcb-spec-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Board</th>
-                  <th scope="col">Main IC</th>
-                  <th scope="col">PCB</th>
-                  <th scope="col">Interface</th>
-                  <th scope="col">Implementation</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Capacitive Sensor</th>
-                  <td>FDC2214</td>
-                  <td>2 Layer</td>
-                  <td>I²C</td>
-                  <td>Single-ended electrode · Active Shield</td>
-                </tr>
-                <tr>
-                  <th scope="row">ToF Sensor</th>
-                  <td>VL53L1CX</td>
-                  <td>2 Layer</td>
-                  <td>I²C</td>
-                  <td>중앙 센서 배치 · 직접 거리 입력</td>
-                </tr>
-                <tr>
-                  <th scope="row">MCU / Power</th>
-                  <td>STM32F722RET</td>
-                  <td>4 Layer</td>
-                  <td>I²C · CAN</td>
-                  <td>100 Hz · 12 V → 5 V → 3.3 V</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="pcb-system-architecture" aria-labelledby="pcb-architecture-title">
+<section class="hw-hero" aria-labelledby="project-title">
+   <div class="hw-copy">
+      <a href="../index.html#research-sensing" class="hw-return">←&ensp; Portfolio Home</a>
+      <h1 id="project-title">Robot-Mounted<br><span>Proximity Sensing</span></h1>
+      <p class="hw-lead">정전용량 센서와 ToF 센서를 통합한 로봇 장착형 근접센서 시스템을 개발했습니다. 센서 회로와 PCB, 모듈형 기구, 펌웨어, 신호 처리 및 거리 융합을 구현하고 동일한 센서 구조를 Indy7, UR10, RB10에 적용했습니다.</p>
+      <dl class="hw-meta">
+        <div><dt>담당</dt><dd>센서·MCU·전원 PCB 설계, 기구 설계, 펌웨어, 신호 처리 및 센서 융합</dd></div>
+        <div><dt>도구</dt><dd>Altium Designer · Autodesk Inventor · Embedded C/C++ · Python</dd></div>
+        <div><dt>시스템</dt><dd>FDC2214 · VL53L1CX · STM32F722RET · I²C · CAN</dd></div>
+      </dl>
+      <div class="hw-actions"><a href="#hardware-title">하드웨어 설계 ↓</a><a href="https://github.com/dudqls10/STM32-embedded-Algorithm" rel="noopener" target="_blank">Firmware ↗</a><a href="../media/publications/kroc-2026-proximity-sensor-platform.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
+   </div>
+<div class="pcb-lead"><div class="hw-view" data-view-tabs><div class="hw-tabs" role="tablist" aria-label="센서 기판 3D 렌더링"><button type="button" class="hw-tab is-active" id="tab-view-trio" role="tab" aria-selected="true" aria-controls="view-trio" tabindex="0" data-view-tab="view-trio">전체 구성</button>
+<button type="button" class="hw-tab" id="tab-view-top" role="tab" aria-selected="false" aria-controls="view-top" tabindex="-1" data-view-tab="view-top">평면 배치</button>
+<button type="button" class="hw-tab" id="tab-view-focus" role="tab" aria-selected="false" aria-controls="view-focus" tabindex="-1" data-view-tab="view-focus">센싱부 확대</button></div>
+<div class="hw-panel is-active" id="view-trio" role="tabpanel" aria-labelledby="tab-view-trio" data-view-panel tabindex="0"><a class="pcb-zoom" data-zoom href="board-renders/trio.png" aria-label="Gen4 정전용량, MCU·전원, ToF 기판 확대 보기" data-label="3D 렌더링 · Gen4 정전용량, MCU·전원, ToF 기판">
+    <img src="board-renders/trio.png" alt="Gen4 정전용량, MCU·전원, ToF 기판" fetchpriority="high"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a></div>
+<div class="hw-panel" id="view-top" role="tabpanel" aria-labelledby="tab-view-top" data-view-panel tabindex="0" hidden><a class="pcb-zoom" data-zoom href="board-renders/top.png" aria-label="세 기판의 상대적인 크기와 형상 확대 보기" data-label="3D 렌더링 · 세 기판의 상대적인 크기와 형상">
+    <img src="board-renders/top.png" alt="세 기판의 상대적인 크기와 형상" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a></div>
+<div class="hw-panel" id="view-focus" role="tabpanel" aria-labelledby="tab-view-focus" data-view-panel tabindex="0" hidden><a class="pcb-zoom" data-zoom href="board-renders/adc-detail.png" aria-label="정전용량 기판의 FDC2214와 LC 회로 확대 보기" data-label="3D 렌더링 · 정전용량 기판의 FDC2214와 LC 회로">
+    <img src="board-renders/adc-detail.png" alt="정전용량 기판의 FDC2214와 LC 회로" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a></div></div><span class="pcb-legend">GEN 4&ensp;/&ensp;3D RENDER</span></div></section><section class="combined-overview" aria-label="프로젝트 요약">
+  <div class="combined-stats">
+    <div><strong>3</strong><span>로봇 플랫폼 적용</span></div>
+    <div><strong>100 Hz</strong><span>CAN 송신 설정</span></div>
+    <div><strong>53.0% ↓</strong><span>거리 RMSE 감소</span></div>
+    <div><strong>96.77%</strong><span>전체 구간 융합 점수</span></div>
+  </div>
+  <section class="pcb-system-architecture" aria-labelledby="pcb-architecture-title">
           <header class="pcb-architecture-head">
             <div>
               <p>System Architecture</p>
-              <h4 id="pcb-architecture-title">센서 보드 연결 구조</h4>
+              <h4 id="pcb-architecture-title">시스템 구성 및 인터페이스</h4>
             </div>
-            <span>2 Sensor Inputs</span>
+            <span>MCU v2 · 2 Sensor Modules</span>
           </header>
 
           <div class="pcb-architecture-canvas" role="img" aria-label="Robot Controller와 MCU 및 Power PCB, 정전용량 및 ToF PCB를 각각 포함한 두 개의 센서 모듈 간 전원 및 양방향 통신 연결 구조">
@@ -292,10 +103,10 @@
               <rect x="395" y="208" width="410" height="116" rx="10" class="arch-board arch-board-main" filter="url(#arch-shadow)"/>
               <text x="600" y="247" text-anchor="middle" class="arch-box-title">MCU &amp; Power PCB</text>
               <text x="600" y="276" text-anchor="middle" class="arch-box-sub">STM32F722RET</text>
-              <text x="600" y="300" text-anchor="middle" class="arch-box-note">12 V → 5 V → 3.3 V</text>
+              <text x="600" y="300" text-anchor="middle" class="arch-box-note">24 V → 5 V → 3.3 V</text>
 
               <path d="M1098 266 H806" class="arch-line arch-line-power" marker-end="url(#arch-arrow-red)"/>
-              <text x="1038" y="247" text-anchor="middle" class="arch-line-label arch-label-red">12 V DC Input</text>
+              <text x="1038" y="247" text-anchor="middle" class="arch-line-label arch-label-red">24 V DC Input</text>
 
               <!-- I²C: symmetric sensor-to-MCU paths; label is kept outside the wiring. -->
               <path d="M220 430 V352 H520 V324" class="arch-line arch-line-data" marker-end="url(#arch-arrow-blue)"/>
@@ -341,37 +152,171 @@
             </svg>
           </div>
         </section>
-      </article>
-
-      <div class="hardware-integration-grid">
-      <article class="tech-chapter stack-chapter" aria-labelledby="stack-title">
+  <p class="combined-note">MCU v2 도면 기준 전원 구성입니다. 센서 포트는 세 개이며, 두 모듈을 사용하는 펌웨어에서는 I²C1과 I²C3을 사용했습니다.</p>
+</section>
+<section class="hw-section combined-hardware" aria-labelledby="hardware-title"><header class="hw-heading"><div><p class="hw-kicker"><span>01</span> Hardware design</p><h2 id="hardware-title">모듈형 하드웨어 설계</h2></div>
+<p>정전용량과 ToF 센서를 각각 2층 기판으로 설계했습니다. 전원 변환과 CAN 통신은 4층 MCU 기판에 통합하고, 센서 모듈용 I²C 포트 세 개를 배치했습니다.</p></header>
+<div class="combined-stack"><article class="tech-chapter stack-chapter" aria-labelledby="stack-title">
         <header class="chapter-head">
-          <span>01—2</span>
+          <span>01—1</span>
           <div>
             <p>센싱 구성</p>
-            <h3 id="stack-title">근접센서 구조</h3>
+            <h3 id="stack-title">센싱 원리와 센서 구조</h3>
           </div>
           <p>
-            적층 구조를 통해 정전용량 센싱 영역을 전방으로 형성하면서, 동일한 센싱
-            면의 ToF 센서가 명확한 시야각을 확보하도록 구성했습니다.
+            전극 뒤의 능동 실드와 외부 프레임의 접지 실드를 이용해 감지 영역을 앞쪽으로 모았습니다. 전극 중앙에는 ToF 센서의 시야를 확보했습니다.
           </p>
         </header>
 
-        <figure class="figure-panel configuration-figure">
-          <div class="configuration-window">
-            <img
-              src="sensor-assets/proximity-sensor-configuration.png"
-              alt="전방 지향 정전용량 전기장과 중앙 ToF 시야각을 보여주는 센서 단면"
-              loading="lazy"
-            >
-          </div>
-          <figcaption>
-            전방 지향 정전용량 전기장 · 중앙 ToF 시야각 · 센서 적층 구조
-          </figcaption>
-        </figure>
-      </article>
+        <figure class="figure-panel configuration-figure combined-figure22">
+  <div class="combined-figure22-layout">
+    <a class="figure22-image pcb-zoom" data-zoom href="sensor-assets/figure-2-2-link1-module.png" data-label="Figure 2.2 · Link 1 센서 모듈 분해도" aria-label="Link 1 센서 모듈 분해도 확대 보기">
+      <img src="sensor-assets/figure-2-2-link1-module.png" alt="전극, 능동 실드, ToF PCB, MCU 및 전원 PCB, 기구 지지부, 전면 커버, 접지 실드를 포함한 Link 1 센서 모듈 분해도. 붉은 점선은 정전용량 전기장, 녹색 원뿔은 ToF 시야각을 나타냅니다." loading="lazy">
+    </a>
+    <div class="figure22-components">
+      <table><thead><tr><th scope="col">No.</th><th scope="col">Component</th><th scope="col">Function</th></tr></thead><tbody>
+        <tr><td>01</td><td>Capacitive electrode</td><td>Proximity sensing</td></tr>
+        <tr><td>02</td><td>Active shield</td><td>Rear shielding</td></tr>
+        <tr><td>03</td><td>ToF PCB</td><td>Distance measurement</td></tr>
+        <tr><td>04</td><td>MCU and power PCB</td><td>Processing and power</td></tr>
+        <tr><td>05</td><td>Link support</td><td>Structural support</td></tr>
+        <tr><td>06</td><td>Panel support</td><td>Panel support</td></tr>
+        <tr><td>07</td><td>Front cover</td><td>Sensor cover</td></tr>
+        <tr><td>08</td><td>Ground shield</td><td>Shielding</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <figcaption>Link 1 센서 모듈의 분해도 및 구성 요소 · 학위논문 Figure 2.2</figcaption>
+</figure>
+      </article></div>
+<h3 class="combined-subheading"><span class="combined-subindex">01—2</span>기판별 회로 및 PCB 설계</h3><div class="hw-board" data-board-tabs><div class="hw-tabs" role="tablist" aria-label="기판별 설계"><button type="button" class="hw-tab is-active" id="tab-board-adc" role="tab" aria-selected="true" aria-controls="board-adc" tabindex="0" data-board-tab="board-adc">정전용량<span>105 × 195 mm</span></button>
+<button type="button" class="hw-tab" id="tab-board-tof" role="tab" aria-selected="false" aria-controls="board-tof" tabindex="-1" data-board-tab="board-tof">ToF<span>57 × 52 mm</span></button>
+<button type="button" class="hw-tab" id="tab-board-mcu" role="tab" aria-selected="false" aria-controls="board-mcu" tabindex="-1" data-board-tab="board-mcu">MCU · 전원<span>16 × 100 mm</span></button></div>
+<div class="hw-panel is-active" id="board-adc" role="tabpanel" aria-labelledby="tab-board-adc" data-board-panel tabindex="0"><div class="pcb-split"><div class="pcb-viewer"><div class="hw-lookadc" data-lookadc-tabs><div class="hw-tabs" role="tablist" aria-label="정전용량 기판 보기"><button type="button" class="hw-tab is-active" id="tab-lookadc-front" role="tab" aria-selected="true" aria-controls="lookadc-front" tabindex="0" data-lookadc-tab="lookadc-front">실장면</button>
+<button type="button" class="hw-tab" id="tab-lookadc-back" role="tab" aria-selected="false" aria-controls="lookadc-back" tabindex="-1" data-lookadc-tab="lookadc-back">반대면</button>
+<button type="button" class="hw-tab" id="tab-lookadc-detail" role="tab" aria-selected="false" aria-controls="lookadc-detail" tabindex="-1" data-lookadc-tab="lookadc-detail">확대</button>
+<button type="button" class="hw-tab" id="tab-lookadc-layout" role="tab" aria-selected="false" aria-controls="lookadc-layout" tabindex="-1" data-lookadc-tab="lookadc-layout">배선도</button>
+<button type="button" class="hw-tab" id="tab-lookadc-schematic" role="tab" aria-selected="false" aria-controls="lookadc-schematic" tabindex="-1" data-lookadc-tab="lookadc-schematic">회로도</button></div>
+<div class="hw-panel is-active" id="lookadc-front" role="tabpanel" aria-labelledby="tab-lookadc-front" data-lookadc-panel tabindex="0"><a class="pcb-zoom" data-zoom href="board-renders/adc.png" aria-label="FDC2214와 능동 실드 구동 회로 확대 보기" data-label="3D 렌더링 · FDC2214와 능동 실드 구동 회로">
+    <img src="board-renders/adc.png" alt="FDC2214와 능동 실드 구동 회로" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>FDC2214와 능동 실드 구동 회로</p></div>
+<div class="hw-panel" id="lookadc-back" role="tabpanel" aria-labelledby="tab-lookadc-back" data-lookadc-panel tabindex="0" hidden><a class="pcb-zoom" data-zoom href="board-renders/adc-back.png" aria-label="전극 면과 중앙 ToF 개구부 확대 보기" data-label="3D 렌더링 · 전극 면과 중앙 ToF 개구부">
+    <img src="board-renders/adc-back.png" alt="전극 면과 중앙 ToF 개구부" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>전극 면과 중앙 ToF 개구부</p></div>
+<div class="hw-panel" id="lookadc-detail" role="tabpanel" aria-labelledby="tab-lookadc-detail" data-lookadc-panel tabindex="0" hidden><a class="pcb-zoom" data-zoom href="board-renders/adc-detail.png" aria-label="U8과 두 LC 채널의 인덕터 L1·L2 확대 보기" data-label="3D 렌더링 · U8과 두 LC 채널의 인덕터 L1·L2">
+    <img src="board-renders/adc-detail.png" alt="U8과 두 LC 채널의 인덕터 L1·L2" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>U8과 두 LC 채널의 인덕터 L1·L2</p></div>
+<div class="hw-panel" id="lookadc-layout" role="tabpanel" aria-labelledby="tab-lookadc-layout" data-lookadc-panel tabindex="0" hidden><a class="pcb-zoom pcb-vector" data-zoom href="board-renders/adc-artwork.svg" aria-label="정전용량 기판 양면 배선 확대 보기" data-label="배선도 · 정전용량 기판 양면 배선">
+    <img src="board-renders/adc-artwork.svg" alt="정전용량 기판 양면 배선" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>PCB</span>윗면은 빨강, 아랫면은 파랑으로 겹쳐 표시했습니다.</p></div>
+<div class="hw-panel" id="lookadc-schematic" role="tabpanel" aria-labelledby="tab-lookadc-schematic" data-lookadc-panel tabindex="0" hidden><div class="hw-drawing"><div class="hw-figadc" data-figadc-tabs><div class="hw-tabs" role="tablist" aria-label="회로도 상세 영역"><button type="button" class="hw-tab is-active" id="tab-figadc-0" role="tab" aria-selected="true" aria-controls="figadc-0" tabindex="0" data-figadc-tab="figadc-0">LC 입력</button>
+<button type="button" class="hw-tab" id="tab-figadc-1" role="tab" aria-selected="false" aria-controls="figadc-1" tabindex="-1" data-figadc-tab="figadc-1">능동 실드</button>
+<button type="button" class="hw-tab" id="tab-figadc-2" role="tab" aria-selected="false" aria-controls="figadc-2" tabindex="-1" data-figadc-tab="figadc-2">전원 분기</button>
+</div>
+<div class="hw-panel is-active" id="figadc-0" role="tabpanel" aria-labelledby="tab-figadc-0" data-figadc-panel tabindex="0"><a class="hw-schematic" href="pcb-assets/adc-schematic.pdf" target="_blank" rel="noopener" aria-label="FDC2214와 두 LC 입력 전체 회로도 PDF 열기"><span style="aspect-ratio:732 / 640;max-width:min(100%,calc(99cqh * 732 / 640))"><img style="width:327.869%;left:-132.377%;top:-86.562%" src="pcb-assets/adc-schematic.png" alt="FDC2214와 두 LC 입력" loading="lazy"></span></a></div>
+<div class="hw-panel" id="figadc-1" role="tabpanel" aria-labelledby="tab-figadc-1" data-figadc-panel tabindex="0" hidden><a class="hw-schematic" href="pcb-assets/adc-schematic.pdf" target="_blank" rel="noopener" aria-label="TLV3541 실드 구동부 전체 회로도 PDF 열기"><span style="aspect-ratio:576 / 282;max-width:min(100%,calc(99cqh * 576 / 282))"><img style="width:416.667%;left:-305.208%;top:-129.433%" src="pcb-assets/adc-schematic.png" alt="TLV3541 실드 구동부" loading="lazy"></span></a></div>
+<div class="hw-panel" id="figadc-2" role="tabpanel" aria-labelledby="tab-figadc-2" data-figadc-panel tabindex="0" hidden><a class="hw-schematic" href="pcb-assets/adc-schematic.pdf" target="_blank" rel="noopener" aria-label="아날로그·ToF 전원 분기 전체 회로도 PDF 열기"><span style="aspect-ratio:632 / 683;max-width:min(100%,calc(99cqh * 632 / 683))"><img style="width:379.747%;left:-37.975%;top:-76.867%" src="pcb-assets/adc-schematic.png" alt="아날로그·ToF 전원 분기" loading="lazy"></span></a></div>
+</div></div><p class="pcb-cap">회로를 누르면 전체 회로도 PDF가 열립니다.</p></div></div></div>
+    <div class="hw-desc"><p class="hw-part">FDC2214 &ensp; / &ensp; 2층 PCB</p><h3>센싱과 온도 보상을 위한 두 LC 채널</h3><dl><div><dt>CH0 / CH1</dt><dd>CH0은 물체의 접근을 감지합니다. 외부 물체에 덜 민감한 CH1을 기준으로 온도에 따른 변화를 보상합니다.</dd></div><div><dt>능동 실드</dt><dd>TLV3541 출력에 6.8 kΩ 저항 R31을 직렬로 연결해 전극 뒷면의 실드를 구동했습니다.</dd></div><div><dt>전원 분리</dt><dd>5 V 입력에서 LDO 두 개로 아날로그부와 ToF용 3.3 V 전원을 각각 만들고 페라이트 비드를 배치했습니다.</dd></div></dl>
 
-      <article class="tech-chapter mounting-chapter" aria-labelledby="mounting-title">
+    <div class="hw-actions"><a href="pcb-assets/adc-schematic.pdf" target="_blank" rel="noopener">전체 회로도 ↗</a><a href="board-renders/adc-artwork.svg" target="_blank" rel="noopener">배선도 크게 보기 ↗</a></div></div></div></div>
+<div class="hw-panel" id="board-tof" role="tabpanel" aria-labelledby="tab-board-tof" data-board-panel tabindex="0" hidden><div class="pcb-split"><div class="pcb-viewer"><div class="hw-looktof" data-looktof-tabs><div class="hw-tabs" role="tablist" aria-label="ToF 기판 보기"><button type="button" class="hw-tab is-active" id="tab-looktof-front" role="tab" aria-selected="true" aria-controls="looktof-front" tabindex="0" data-looktof-tab="looktof-front">센서면</button>
+<button type="button" class="hw-tab" id="tab-looktof-back" role="tab" aria-selected="false" aria-controls="looktof-back" tabindex="-1" data-looktof-tab="looktof-back">반대면</button>
+<button type="button" class="hw-tab" id="tab-looktof-detail" role="tab" aria-selected="false" aria-controls="looktof-detail" tabindex="-1" data-looktof-tab="looktof-detail">확대</button>
+<button type="button" class="hw-tab" id="tab-looktof-layout" role="tab" aria-selected="false" aria-controls="looktof-layout" tabindex="-1" data-looktof-tab="looktof-layout">배선도</button>
+<button type="button" class="hw-tab" id="tab-looktof-schematic" role="tab" aria-selected="false" aria-controls="looktof-schematic" tabindex="-1" data-looktof-tab="looktof-schematic">회로도</button></div>
+<div class="hw-panel is-active" id="looktof-front" role="tabpanel" aria-labelledby="tab-looktof-front" data-looktof-panel tabindex="0"><a class="pcb-zoom" data-zoom href="board-renders/tof.png" aria-label="VL53L1CX 광센서와 4개의 관통 접점 확대 보기" data-label="3D 렌더링 · VL53L1CX 광센서와 4개의 관통 접점">
+    <img src="board-renders/tof.png" alt="VL53L1CX 광센서와 4개의 관통 접점" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>VL53L1CX 광센서와 4개의 관통 접점</p></div>
+<div class="hw-panel" id="looktof-back" role="tabpanel" aria-labelledby="tab-looktof-back" data-looktof-panel tabindex="0" hidden><a class="pcb-zoom" data-zoom href="board-renders/tof-back.png" aria-label="4개 접점의 배선과 전원 디커플링 부품 확대 보기" data-label="3D 렌더링 · 4개 접점의 배선과 전원 디커플링 부품">
+    <img src="board-renders/tof-back.png" alt="4개 접점의 배선과 전원 디커플링 부품" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>4개 접점의 배선과 전원 디커플링 부품</p></div>
+<div class="hw-panel" id="looktof-detail" role="tabpanel" aria-labelledby="tab-looktof-detail" data-looktof-panel tabindex="0" hidden><a class="pcb-zoom" data-zoom href="board-renders/tof-detail.png" aria-label="U12의 발광부와 수광부 확대 보기" data-label="3D 렌더링 · U12의 발광부와 수광부">
+    <img src="board-renders/tof-detail.png" alt="U12의 발광부와 수광부" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>U12의 발광부와 수광부</p></div>
+<div class="hw-panel" id="looktof-layout" role="tabpanel" aria-labelledby="tab-looktof-layout" data-looktof-panel tabindex="0" hidden><a class="pcb-zoom pcb-vector" data-zoom href="board-renders/tof-artwork.svg" aria-label="ToF 기판 양면 배선 확대 보기" data-label="배선도 · ToF 기판 양면 배선">
+    <img src="board-renders/tof-artwork.svg" alt="ToF 기판 양면 배선" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>PCB</span>윗면은 빨강, 아랫면은 파랑으로 겹쳐 표시했습니다.</p></div>
+<div class="hw-panel" id="looktof-schematic" role="tabpanel" aria-labelledby="tab-looktof-schematic" data-looktof-panel tabindex="0" hidden><div class="hw-drawing"><div class="hw-figtof" data-figtof-tabs><div class="hw-tabs" role="tablist" aria-label="회로도 상세 영역"><button type="button" class="hw-tab is-active" id="tab-figtof-0" role="tab" aria-selected="true" aria-controls="figtof-0" tabindex="0" data-figtof-tab="figtof-0">ToF 인터페이스</button>
+</div>
+<div class="hw-panel is-active" id="figtof-0" role="tabpanel" aria-labelledby="tab-figtof-0" data-figtof-panel tabindex="0"><a class="hw-schematic" href="pcb-assets/tof-schematic.pdf" target="_blank" rel="noopener" aria-label="I²C3에 연결한 ToF 센서 전체 회로도 PDF 열기"><span style="aspect-ratio:645 / 313;max-width:min(100%,calc(99cqh * 645 / 313))"><img style="width:150.388%;left:-21.705%;top:-19.169%" src="pcb-assets/tof-schematic.png" alt="I²C3에 연결한 ToF 센서" loading="lazy"></span></a></div>
+</div></div><p class="pcb-cap">회로를 누르면 전체 회로도 PDF가 열립니다.</p></div></div></div>
+    <div class="hw-desc"><p class="hw-part">VL53L1CX &ensp; / &ensp; 2층 PCB</p><h3>같은 주소를 쓰는 ToF 센서 연결</h3><dl>
+        <div><dt>센서 배치</dt><dd>ㄱ자 기판 끝에 광센서를 배치해 정전용량 기판 중앙의 개구부로 빛을 보내고 받습니다.</dd></div>
+        <div><dt>I²C 분리</dt><dd>ToF 센서 두 개의 기본 I²C 주소가 같아 펌웨어에서 첫 번째 모듈은 I²C1, 두 번째는 I²C3에 연결했습니다.</dd></div>
+        <div><dt>전원·제어</dt><dd>전원 핀에 100 nF 커패시터 두 개를 배치하고, XSHUT 핀은 10 kΩ 저항으로 3.3 V에 풀업했습니다.</dd></div></dl>
+    <div class="hw-actions"><a href="pcb-assets/tof-schematic.pdf" target="_blank" rel="noopener">전체 회로도 ↗</a><a href="board-renders/tof-artwork.svg" target="_blank" rel="noopener">배선도 크게 보기 ↗</a></div></div></div></div>
+<div class="hw-panel" id="board-mcu" role="tabpanel" aria-labelledby="tab-board-mcu" data-board-panel tabindex="0" hidden><div class="pcb-split"><div class="pcb-viewer"><div class="hw-lookmcu" data-lookmcu-tabs><div class="hw-tabs" role="tablist" aria-label="MCU·전원 기판 v2 보기"><button type="button" class="hw-tab is-active" id="tab-lookmcu-front" role="tab" aria-selected="true" aria-controls="lookmcu-front" tabindex="0" data-lookmcu-tab="lookmcu-front">실장면</button>
+<button type="button" class="hw-tab" id="tab-lookmcu-back" role="tab" aria-selected="false" aria-controls="lookmcu-back" tabindex="-1" data-lookmcu-tab="lookmcu-back">반대면</button>
+<button type="button" class="hw-tab" id="tab-lookmcu-detail" role="tab" aria-selected="false" aria-controls="lookmcu-detail" tabindex="-1" data-lookmcu-tab="lookmcu-detail">확대</button>
+<button type="button" class="hw-tab" id="tab-lookmcu-layout" role="tab" aria-selected="false" aria-controls="lookmcu-layout" tabindex="-1" data-lookmcu-tab="lookmcu-layout">배선도</button>
+<button type="button" class="hw-tab" id="tab-lookmcu-schematic" role="tab" aria-selected="false" aria-controls="lookmcu-schematic" tabindex="-1" data-lookmcu-tab="lookmcu-schematic">회로도</button></div>
+<div class="hw-panel is-active" id="lookmcu-front" role="tabpanel" aria-labelledby="tab-lookmcu-front" data-lookmcu-panel tabindex="0"><a class="pcb-zoom" data-zoom href="board-renders/mcu.png" aria-label="STM32와 센서 커넥터 J12~J14 확대 보기" data-label="3D 렌더링 · STM32와 센서 커넥터 J12~J14">
+    <img src="board-renders/mcu.png" alt="STM32와 센서 커넥터 J12~J14" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>STM32와 센서 커넥터 J12~J14</p></div>
+<div class="hw-panel" id="lookmcu-back" role="tabpanel" aria-labelledby="tab-lookmcu-back" data-lookmcu-panel tabindex="0" hidden><a class="pcb-zoom" data-zoom href="board-renders/mcu-back.png" aria-label="CAN 트랜시버와 전원·통신 커넥터 확대 보기" data-label="3D 렌더링 · CAN 트랜시버와 전원·통신 커넥터">
+    <img src="board-renders/mcu-back.png" alt="CAN 트랜시버와 전원·통신 커넥터" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>CAN 트랜시버와 전원·통신 커넥터</p></div>
+<div class="hw-panel" id="lookmcu-detail" role="tabpanel" aria-labelledby="tab-lookmcu-detail" data-lookmcu-panel tabindex="0" hidden><a class="pcb-zoom" data-zoom href="board-renders/mcu-detail.png" aria-label="U3의 64핀 패키지와 주변 배선 확대 보기" data-label="3D 렌더링 · U3의 64핀 패키지와 주변 배선">
+    <img src="board-renders/mcu-detail.png" alt="U3의 64핀 패키지와 주변 배선" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>3D</span>U3의 64핀 패키지와 주변 배선</p></div>
+<div class="hw-panel" id="lookmcu-layout" role="tabpanel" aria-labelledby="tab-lookmcu-layout" data-lookmcu-panel tabindex="0" hidden><a class="pcb-zoom pcb-vector" data-zoom href="board-renders/mcu-artwork.svg" aria-label="MCU·전원 기판 v2 양면 배선 확대 보기" data-label="배선도 · MCU·전원 기판 v2 양면 배선">
+    <img src="board-renders/mcu-artwork.svg" alt="MCU·전원 기판 v2 양면 배선" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a><p class="pcb-cap"><span>PCB</span>윗면은 빨강, 아랫면은 파랑으로 겹쳐 표시했습니다.</p></div>
+<div class="hw-panel" id="lookmcu-schematic" role="tabpanel" aria-labelledby="tab-lookmcu-schematic" data-lookmcu-panel tabindex="0" hidden><div class="hw-drawing"><div class="hw-figmcu" data-figmcu-tabs><div class="hw-tabs" role="tablist" aria-label="MCU 및 전원 회로 발췌"><button type="button" class="hw-tab is-active" id="tab-figmcu-can" role="tab" aria-selected="true" aria-controls="figmcu-can" tabindex="0" data-figmcu-tab="figmcu-can">CAN 통신</button>
+<button type="button" class="hw-tab" id="tab-figmcu-buck" role="tab" aria-selected="false" aria-controls="figmcu-buck" tabindex="-1" data-figmcu-tab="figmcu-buck">전원 변환</button></div>
+<div class="hw-panel is-active" id="figmcu-can" role="tabpanel" aria-labelledby="tab-figmcu-can" data-figmcu-panel tabindex="0"><a class="pcb-zoom pcb-vector" data-zoom href="board-renders/mcu-can.svg" aria-label="CAN 트랜시버 및 보호 회로 확대 보기" data-label="회로도 · CAN 트랜시버 및 보호 회로">
+    <img src="board-renders/mcu-can.svg" alt="CAN 트랜시버 및 보호 회로" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a></div>
+<div class="hw-panel" id="figmcu-buck" role="tabpanel" aria-labelledby="tab-figmcu-buck" data-figmcu-panel tabindex="0" hidden><a class="pcb-zoom pcb-vector" data-zoom href="board-renders/mcu-buck.svg" aria-label="LT3971 전원 변환 회로 확대 보기" data-label="회로도 · LT3971 전원 변환 회로">
+    <img src="board-renders/mcu-buck.svg" alt="LT3971 전원 변환 회로" loading="lazy"><span class="pcb-loupe" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg></span></a></div></div></div><p class="pcb-cap">v2와 공통인 두 회로를 v3 도면에서 발췌했습니다.</p></div></div></div>
+    <div class="hw-desc"><p class="hw-part">STM32 · V2 &ensp; / &ensp; 4층 PCB</p><h3>폭 16 mm에 담은 전원과 통신 회로</h3><dl>
+        <div><dt>전원 변환</dt><dd>24 V 입력을 LT3971 벅 컨버터로 5 V까지 낮추고, LDO로 MCU용 3.3 V를 만들었습니다.</dd></div>
+        <div><dt>센서 포트</dt><dd>6핀 커넥터 J12, J13, J14에 각각 I²C1, I²C3, I²C2를 연결했습니다.</dd></div>
+        <div><dt>CAN 통신</dt><dd>트랜시버 U4와 커넥터 사이에 공통 모드 초크 L3와 ESD 보호 소자 D4를 배치했습니다.</dd></div></dl>
+    <div class="hw-actions"><button type="button" data-show-circuit>CAN · 전원 회로 보기</button><a href="board-renders/mcu-artwork.svg" target="_blank" rel="noopener">배선도 크게 보기 ↗</a></div></div></div></div></div>
+<details class="hw-arch"><summary>MCU v2의 전원과 통신 연결</summary>
+<div class="pcb-interconnect"><div><strong>전원</strong><p>DC 24 V → LT3971 → 5 V → LDO → 3.3 V</p></div>
+<div><strong>센서 입력</strong><p>J12 · I²C1 &emsp; J13 · I²C3 &emsp; J14 · I²C2</p></div>
+<div><strong>외부 통신</strong><p>STM32 ↔ CAN 트랜시버 ↔ CANH / CANL</p></div></div>
+<p>보드에는 센서 포트가 세 개 있습니다. 두 모듈을 사용한 펌웨어 구성에서는 I²C1과 I²C3을 사용했습니다.</p>
+</details>
+<details class="pcb-notes"><summary>3D 모델과 도면 정보</summary>
+<p>Gen4 정전용량 기판은 Altium 설계와 STEP 모델을 대조했습니다. ToF 기판은 2026년 12월 21일 수정한 Altium 원본의 배선과 내장 부품 모델로 구성했습니다. MCU·전원 기판은 v2 설계의 부품 모델을 사용했습니다. 내장 모델이 없는 U3은 64개 패드 위치에 맞춰 외형을 재구성했습니다.</p>
+<p>기판 색과 표면 재질은 렌더링을 위해 설정했습니다. 양면 배선도에는 정전용량 기판과 MCU 기판의 Gerber 외층, ToF 기판의 Altium 배선 데이터를 사용했습니다. MCU v2의 CAN·전원 회로는 v2와 일치하는 v3 도면 구간을 발췌했습니다.</p></details>
+<section class="pcb-specifications" aria-labelledby="pcb-spec-title">
+          <header class="pcb-spec-head">
+            <div>
+              <p>Board Specifications</p>
+              <h4 id="pcb-spec-title">보드별 핵심 사양</h4>
+            </div>
+            <span>Implemented Hardware</span>
+          </header>
+          <div class="pcb-spec-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Board</th>
+                  <th scope="col">Main IC</th>
+                  <th scope="col">PCB</th>
+                  <th scope="col">Interface</th>
+                  <th scope="col">Implementation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Capacitive Sensor</th>
+                  <td>FDC2214</td>
+                  <td>2 Layer</td>
+                  <td>I²C</td>
+                  <td>Single-ended electrode · Active Shield</td>
+                </tr>
+                <tr>
+                  <th scope="row">ToF Sensor</th>
+                  <td>VL53L1CX</td>
+                  <td>2 Layer</td>
+                  <td>I²C</td>
+                  <td>중앙 센서 배치 · 직접 거리 입력</td>
+                </tr>
+                <tr>
+                  <th scope="row">MCU / Power</th>
+                  <td>STM32F722RET</td>
+                  <td>4 Layer</td>
+                  <td>I²C · CAN</td>
+                  <td>100 Hz 송신 설정 · MCU v2: 24 V → 5 V → 3.3 V</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+<div class="combined-stack combined-mounting"><article class="tech-chapter mounting-chapter" aria-labelledby="mounting-title">
         <header class="chapter-head">
           <span>01—3</span>
           <div>
@@ -403,10 +348,449 @@
           <figcaption>모듈형 센서–커넥터 구조</figcaption>
         </figure>
 
-      </article>
+      </article></div>
+<article class="tech-chapter combined-sensor-tests" aria-labelledby="sensor-test-title">
+  <header class="chapter-head"><span>01—4</span><div><p>센서 성능</p><h3 id="sensor-test-title">ASIC 시제품 성능 시험</h3></div><p>공동과제에서 개발한 ASIC 시제품으로 동일한 정전용량 센서의 발진 주파수와 디지털 출력의 변화, 변환 시간에 따른 잡음과 유효 비트 수를 평가했습니다.</p></header>
+  <div class="asic-test-grid">
+    <figure class="asic-test-card">
+      <header><p class="hw-kicker">Capacitance response</p><h4>정전용량 변화에 따른 센싱 응답</h4><p class="asic-test-condition">L = 18 µH · C = 51 pF (+ sensor pad) · 1.024 ms · Data format 14.10</p></header>
+      <svg class="asic-test-plot" viewBox="0 0 560 294" role="img" aria-label="Sensing capacitance 0–68 pF에서 발진 주파수 4.883–4.6414 MHz 감소 및 변환 데이터 변화율 0–5.204% 증가." xmlns="http://www.w3.org/2000/svg">
+    <g font-family="inherit" font-size="12" fill="#69778c">
+      <text x="49" y="17" fill="#2456d5" font-size="12.5" font-weight="650">Frequency (MHz)</text>
+      <text x="509" y="17" text-anchor="end" fill="#087b66" font-size="12.5" font-weight="650">Conversion data change (%)</text>
+      <path d="M49 235H509" stroke="#e0e6ef"/><text x="40" y="239" text-anchor="end" fill="#2456d5">4.6</text><path d="M49 186.99999999999977H509" stroke="#e0e6ef"/><text x="40" y="190.99999999999977" text-anchor="end" fill="#2456d5">4.7</text><path d="M49 139H509" stroke="#e0e6ef"/><text x="40" y="143" text-anchor="end" fill="#2456d5">4.8</text><path d="M49 90.99999999999977H509" stroke="#e0e6ef"/><text x="40" y="94.99999999999977" text-anchor="end" fill="#2456d5">4.9</text><path d="M49 43H509" stroke="#e0e6ef"/><text x="40" y="47" text-anchor="end" fill="#2456d5">5</text>
+      <text x="518" y="239" fill="#087b66">0</text><text x="518" y="191" fill="#087b66">1.5</text><text x="518" y="143" fill="#087b66">3</text><text x="518" y="95" fill="#087b66">4.5</text><text x="518" y="47" fill="#087b66">6</text>
+      <path d="M49 43V235H509V43" fill="none" stroke="#c4cedc"/>
+      <path d="M49 235v5" stroke="#b9c6d9"/><text x="49" y="255" text-anchor="middle" font-size="11.5">0</text><path d="M116.64705882352942 235v5" stroke="#b9c6d9"/><text x="116.64705882352942" y="255" text-anchor="middle" font-size="11.5">10</text><path d="M184.29411764705884 235v5" stroke="#b9c6d9"/><text x="184.29411764705884" y="255" text-anchor="middle" font-size="11.5">20</text><path d="M251.94117647058823 235v5" stroke="#b9c6d9"/><text x="251.94117647058823" y="255" text-anchor="middle" font-size="11.5">30</text><path d="M312.8235294117647 235v5" stroke="#b9c6d9"/><text x="312.8235294117647" y="255" text-anchor="middle" font-size="11.5">39</text><path d="M427.8235294117647 235v5" stroke="#b9c6d9"/><text x="427.8235294117647" y="255" text-anchor="middle" font-size="11.5">56</text><path d="M509 235v5" stroke="#b9c6d9"/><text x="509" y="255" text-anchor="middle" font-size="11.5">68</text>
+      <text x="279" y="278" text-anchor="middle" font-size="12" font-weight="550">Sensing capacitance (pF)</text>
+    </g>
+    <polyline points="49.00,99.16 116.65,152.73 184.29,176.15 251.94,190.89 312.82,199.10 427.82,209.46 509.00,215.13" fill="none" stroke="#2456d5" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="99.15999999999997" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>0 · Frequency (MHz): 4.883</title></circle><circle cx="116.64705882352942" cy="152.72799999999995" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>10 · Frequency (MHz): 4.7714</title></circle><circle cx="184.29411764705884" cy="176.15199999999993" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>20 · Frequency (MHz): 4.7226</title></circle><circle cx="251.94117647058823" cy="190.88799999999966" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>30 · Frequency (MHz): 4.6919</title></circle><circle cx="312.8235294117647" cy="199.09599999999972" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>39 · Frequency (MHz): 4.6748</title></circle><circle cx="427.8235294117647" cy="209.46399999999986" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>56 · Frequency (MHz): 4.6532</title></circle><circle cx="509" cy="215.12799999999987" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>68 · Frequency (MHz): 4.6414</title></circle>
+    <polyline points="49.00,235.00 116.65,160.19 184.29,126.30 251.94,104.65 312.82,92.47 427.82,76.98 509.00,68.47" fill="none" stroke="#087b66" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="235" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>0 · Conversion data change (%): 0</title></circle><circle cx="116.64705882352942" cy="160.1936" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>10 · Conversion data change (%): 2.3377</title></circle><circle cx="184.29411764705884" cy="126.29600000000002" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>20 · Conversion data change (%): 3.397</title></circle><circle cx="251.94117647058823" cy="104.648" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>30 · Conversion data change (%): 4.0735</title></circle><circle cx="312.8235294117647" cy="92.46879999999999" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>39 · Conversion data change (%): 4.4541</title></circle><circle cx="427.8235294117647" cy="76.9776" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>56 · Conversion data change (%): 4.9382</title></circle><circle cx="509" cy="68.47200000000001" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>68 · Conversion data change (%): 5.204</title></circle>
+  </svg>
+      <div class="asic-test-metrics"><div><span>발진 주파수</span><strong>4.883 → 4.641 MHz</strong></div><div><span>변환 데이터 변화율</span><strong>5.20%</strong></div></div>
+      <figcaption>센싱 정전용량이 증가할수록 LC 발진 주파수가 감소하고 변환 데이터 변화율은 증가했습니다. 변환 데이터 잡음 비율은 0.001–0.003%였습니다.</figcaption>
+    </figure>
+    <figure class="asic-test-card">
+      <header><p class="hw-kicker">Conversion time vs. noise</p><h4>변환 시간에 따른 잡음 및 ENOB</h4><p class="asic-test-condition">L = 18 µH · C = 27 pF · Sensor pad: no load cap. · Data format 12.12–18.6</p></header>
+      <svg class="asic-test-plot" viewBox="0 0 560 294" role="img" aria-label="변환 시간 0.256–16.384 ms에서 Noise level 3.04–0.28 ps 감소 및 ENOB 14.32–17.75 bit 증가." xmlns="http://www.w3.org/2000/svg">
+    <g font-family="inherit" font-size="12" fill="#69778c">
+      <text x="49" y="17" fill="#2456d5" font-size="12.5" font-weight="650">Noise level (ps)</text>
+      <text x="509" y="17" text-anchor="end" fill="#087b66" font-size="12.5" font-weight="650">ENOB (bit)</text>
+      <path d="M49 235H509" stroke="#e0e6ef"/><text x="40" y="239" text-anchor="end" fill="#2456d5">0</text><path d="M49 187H509" stroke="#e0e6ef"/><text x="40" y="191" text-anchor="end" fill="#2456d5">1</text><path d="M49 139H509" stroke="#e0e6ef"/><text x="40" y="143" text-anchor="end" fill="#2456d5">2</text><path d="M49 91H509" stroke="#e0e6ef"/><text x="40" y="95" text-anchor="end" fill="#2456d5">3</text><path d="M49 43H509" stroke="#e0e6ef"/><text x="40" y="47" text-anchor="end" fill="#2456d5">4</text>
+      <text x="518" y="239" fill="#087b66">14</text><text x="518" y="191" fill="#087b66">15</text><text x="518" y="143" fill="#087b66">16</text><text x="518" y="95" fill="#087b66">17</text><text x="518" y="47" fill="#087b66">18</text>
+      <path d="M49 43V235H509V43" fill="none" stroke="#c4cedc"/>
+      <path d="M49 235v5" stroke="#b9c6d9"/><text x="49" y="255" text-anchor="middle" font-size="11.5">0.256</text><path d="M125.66666666666666 235v5" stroke="#b9c6d9"/><text x="125.66666666666666" y="255" text-anchor="middle" font-size="11.5">0.512</text><path d="M202.33333333333331 235v5" stroke="#b9c6d9"/><text x="202.33333333333331" y="255" text-anchor="middle" font-size="11.5">1.024</text><path d="M279 235v5" stroke="#b9c6d9"/><text x="279" y="255" text-anchor="middle" font-size="11.5">2.048</text><path d="M355.66666666666663 235v5" stroke="#b9c6d9"/><text x="355.66666666666663" y="255" text-anchor="middle" font-size="11.5">4.096</text><path d="M432.33333333333337 235v5" stroke="#b9c6d9"/><text x="432.33333333333337" y="255" text-anchor="middle" font-size="11.5">8.192</text><path d="M509 235v5" stroke="#b9c6d9"/><text x="509" y="255" text-anchor="middle" font-size="11.5">16.384</text>
+      <text x="279" y="278" text-anchor="middle" font-size="12" font-weight="550">Conversion time (ms)</text>
+    </g>
+    <polyline points="49.00,89.08 125.67,129.40 202.33,115.00 279.00,149.56 355.67,156.76 432.33,179.80 509.00,221.56" fill="none" stroke="#2456d5" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="89.07999999999998" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>0.256 · Noise level (ps): 3.04</title></circle><circle cx="125.66666666666666" cy="129.39999999999998" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>0.512 · Noise level (ps): 2.2</title></circle><circle cx="202.33333333333331" cy="115" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>1.024 · Noise level (ps): 2.5</title></circle><circle cx="279" cy="149.56" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>2.048 · Noise level (ps): 1.78</title></circle><circle cx="355.66666666666663" cy="156.76" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>4.096 · Noise level (ps): 1.63</title></circle><circle cx="432.33333333333337" cy="179.8" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>8.192 · Noise level (ps): 1.15</title></circle><circle cx="509" cy="221.56" r="4" fill="#fff" stroke="#2456d5" stroke-width="2"><title>16.384 · Noise level (ps): 0.28</title></circle>
+    <polyline points="49.00,219.64 125.67,197.56 202.33,205.72 279.00,182.68 355.67,176.44 432.33,152.44 509.00,55.00" fill="none" stroke="#087b66" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="219.64" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>0.256 · ENOB (bit): 14.32</title></circle><circle cx="125.66666666666666" cy="197.56000000000003" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>0.512 · ENOB (bit): 14.78</title></circle><circle cx="202.33333333333331" cy="205.72000000000003" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>1.024 · ENOB (bit): 14.61</title></circle><circle cx="279" cy="182.68" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>2.048 · ENOB (bit): 15.09</title></circle><circle cx="355.66666666666663" cy="176.43999999999997" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>4.096 · ENOB (bit): 15.22</title></circle><circle cx="432.33333333333337" cy="152.43999999999997" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>8.192 · ENOB (bit): 15.72</title></circle><circle cx="509" cy="55" r="4" fill="#fff" stroke="#087b66" stroke-width="2"><title>16.384 · ENOB (bit): 17.75</title></circle>
+  </svg>
+      <div class="asic-test-metrics"><div><span>Noise level</span><strong>3.04 → 0.28 ps</strong></div><div><span>ENOB · 16.384 ms</span><strong>17.7 bit</strong></div></div>
+      <figcaption>변환 시간이 길어질수록 전반적으로 잡음이 감소하고 ENOB가 증가했습니다. 16.384 ms에서 SNR은 108.6 dB였으며, 변환 데이터 잡음 비율은 0.005% 미만으로 보고되었습니다.</figcaption>
+    </figure>
+  </div>
+</article>
+
+</section>
+
+<section class="sensor-section processing-section" aria-labelledby="fusion-title">
+      <header class="sensor-section-head">
+        <div class="section-index">
+          <span>02</span>
+          <p>신호 처리 및 융합</p>
+        </div>
+        <div>
+          <h2 id="fusion-title">신호 처리 및<br>센서 융합</h2>
+          <p class="section-subtitle">필터링 · 거리 보정 · 센서 융합</p>
+          <p class="section-intro">
+            온도 영향 보상과 Adaptive EMA로 정전용량 응답을 안정화하고, 비선형
+            보정을 통해 거리로 변환했습니다. 이후 거리 구간에 따른 각 센서의
+            불확실성을 반영해 정전용량 거리와 ToF 측정값을 융합했습니다.
+          </p>
+        </div>
+      </header>
+
+      <div class="processing-overview" aria-label="센서 데이터 처리 단계 요약">
+        <article>
+          <span>01</span>
+          <div>
+            <strong>온도 영향 보상</strong>
+            <p>두 LC 채널을 이용한 온도 영향 보상</p>
+          </div>
+          <b>온도 드리프트 억제</b>
+        </article>
+        <article>
+          <span>02</span>
+          <div>
+            <strong>Adaptive EMA</strong>
+            <p>신호 변화량에 따른 적응형 평활</p>
+          </div>
+          <b>거리 RMSE 53.0% ↓</b>
+        </article>
+        <article>
+          <span>03</span>
+          <div><strong>비선형 거리 보정</strong><p>정전용량 신호를 거리로 변환</p></div>
+          <b>거리 추정</b>
+        </article>
+        <article>
+          <span>04</span>
+          <div>
+            <strong>불확실성 기반 융합</strong>
+            <p>정전용량–ToF 거리의 가중 결합</p>
+          </div>
+          <b>융합 점수 96.77%</b>
+        </article>
       </div>
 
-      <div class="deployment-validation">
+
+
+      <div class="combined-framework"><figure class="fusion-framework-panel">
+            <header class="ema-card-head">
+
+              <strong>전체 데이터 처리 및 센서 융합 프레임워크</strong>
+            </header>
+            <div class="fusion-framework-image">
+              <img
+                src="sensor-assets/data-processing-framework.png"
+                alt="온도 영향 보상과 Adaptive EMA부터 실시간 거리 보정, 불확실성 모델링, Gaussian 기반 정전용량–ToF 융합까지의 전체 프레임워크"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              정전용량 거리의 불확실성을 추정하고, Gaussian 기반 가중 결합으로 ToF 측정값과 하나의 거리 출력으로 통합했습니다.
+            </figcaption>
+          </figure></div>
+<article class="processing-block result-block" aria-labelledby="temperature-result-title">
+        <header class="chapter-head">
+          <span>02—1</span>
+          <div>
+            <p>온도 영향 보상 결과</p>
+            <h3 id="temperature-result-title">온도 변화에 따른 신호 보상</h3>
+          </div>
+          <p>
+            물체의 접근에 덜 민감한 보상 채널을 기준으로 센싱 신호의
+            온도 영향을 보상했습니다.
+          </p>
+        </header>
+
+        <div class="temperature-pair-grid">
+          <figure class="temperature-pair-card temperature-principle-card">
+            <header class="ema-card-head">
+              <span>01</span>
+              <strong>Twin circuit 기반 보상 원리</strong>
+            </header>
+            <div class="temperature-pair-visual">
+              <img
+                src="sensor-assets/temperature-compensation-algorithm.png"
+                alt="Twin circuit과 선형 회귀를 이용해 정전용량 신호의 온도 영향을 보상하는 과정"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              물체가 접근하지 않을 때 두 채널의 관계를 추정하고, 접근 중에는 회귀계수를 고정했습니다.
+            </figcaption>
+          </figure>
+
+          <figure class="temperature-pair-card temperature-result-card">
+            <header class="ema-card-head">
+              <span>02</span>
+              <strong>온도 변화 구간의 보상 결과</strong>
+            </header>
+            <div class="temperature-pair-visual">
+              <img
+                src="sensor-assets/temperature-compensation-result.jpg"
+                alt="온도 변화에 따른 센싱 전극과 보상 전극의 정전용량 응답, 보상 신호 및 회귀 계수 변화"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              원신호는 온도에 따라 변했지만 보상 신호는 기준선 부근을 유지했으며, 하단에는 갱신된 회귀계수를 표시했습니다.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="ema-key-result temperature-key-result">
+          <span>Key result</span>
+          <strong>5~50 °C 챔버 시험에서 변동성 98.87% 개선</strong>
+          <p>KRoC 2026 논문에 보고한 온도 보상 전후의 신호 변동성 비교 결과입니다. <a class="evidence-source" href="../media/publications/kroc-2026-proximity-sensor-platform.pdf" target="_blank" rel="noopener">KRoC 2026 논문 보기 ↗</a></p>
+        </div>
+      </article>
+
+      <article class="processing-block result-block" aria-labelledby="calibration-result-title">
+        <header class="chapter-head">
+          <span>02—2</span>
+          <div>
+            <p>정전용량 신호 안정화</p>
+            <h3 id="calibration-result-title">Adaptive EMA Filter</h3>
+          </div>
+          <p>
+            신호 변화량에 따라 평활 계수 α를 조절해 안정 구간의 노이즈를 줄이면서,
+            물체가 접근하는 구간의 거리 변화는 빠르게 추종했습니다.
+          </p>
+        </header>
+
+        <div class="ema-dashboard">
+          <section class="ema-comparison-card" aria-labelledby="ema-comparison-title">
+            <header class="ema-card-head">
+              <span>01</span>
+              <strong id="ema-comparison-title">필터 적용 전후 거리 추정</strong>
+            </header>
+
+            <div
+              class="calibration-comparison"
+              role="group"
+              aria-label="Adaptive EMA 적용 전후의 보정된 정전용량 거리 비교"
+            >
+              <figure class="calibration-panel calibration-panel-before">
+                <div class="calibration-plot">
+                  <img
+                    src="sensor-assets/distance-output-calibration.png"
+                    alt="필터를 적용하지 않은 정전용량 거리 출력"
+                    loading="lazy"
+                  >
+                </div>
+                <figcaption>필터 미적용</figcaption>
+              </figure>
+              <figure class="calibration-panel calibration-panel-after">
+                <div class="calibration-plot">
+                  <img
+                    src="sensor-assets/distance-output-calibration.png"
+                    alt="Adaptive EMA를 적용한 정전용량 거리 출력"
+                    loading="lazy"
+                  >
+                </div>
+                <figcaption>Adaptive EMA 적용</figcaption>
+              </figure>
+            </div>
+
+            <div class="ema-quantitative" aria-label="Adaptive EMA 정량 비교">
+              <strong>정량 성능 비교</strong><p class="sensor-evidence">접지한 150 × 150 mm 도전성 평판을 센서 앞에서 이동하며 거리를 측정했습니다. 평판 접근 구간에서 필터 적용 여부에 따른 거리 출력을 비교했습니다.</p>
+              <div class="ema-metric-table">
+                <div class="ema-metric-row ema-metric-head" aria-hidden="true">
+                  <span>지표</span>
+                  <span>필터 미적용</span>
+                  <span>Adaptive EMA</span>
+                  <span>개선율</span>
+                </div>
+                <div class="ema-metric-row">
+                  <strong>출력 표준편차</strong>
+                  <span>10.51 mm</span>
+                  <span>4.12 mm</span>
+                  <b>60.8% ↓</b>
+                </div>
+                <div class="ema-metric-row">
+                  <strong>오차 표준편차</strong>
+                  <span>22.54 mm</span>
+                  <span>10.81 mm</span>
+                  <b>52.0% ↓</b>
+                </div>
+                <div class="ema-metric-row rmse-result">
+                  <strong>거리 RMSE</strong>
+                  <span>23.23 mm</span>
+                  <span>10.92 mm</span>
+                  <b>53.0% ↓</b>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="ema-method-card" aria-labelledby="ema-method-title">
+            <header class="ema-card-head">
+              <span>02</span>
+              <strong id="ema-method-title">Adaptive EMA 적용 원리</strong>
+            </header>
+
+            <div class="ema-equation-block">
+              <span>Update equation</span>
+              <p>μ<sub>k</sub> = (1 − α<sub>k</sub>) μ<sub>k−1</sub> + α<sub>k</sub> ΔC<sub>k</sub></p>
+            </div>
+
+            <div class="ema-rule-block">
+              <span>신호 변화량 기반 α 조절</span>
+              <p>Δk = |ΔC<sub>k</sub> − μ<sub>k−1</sub>|</p>
+              <div class="ema-rule-grid">
+                <article>
+                  <strong>변화량이 작을 때</strong>
+                  <b>α<sub>slow</sub></b>
+                  <p>평활 강도를 높여<br>노이즈 감소</p>
+                </article>
+                <article>
+                  <strong>변화량이 클 때</strong>
+                  <b>α<sub>fast</sub></b>
+                  <p>필터 응답을 높여<br>거리 변화 추종</p>
+                </article>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="ema-key-result">
+          <span>Key result</span>
+          <strong>거리 RMSE 53.0% 감소</strong>
+          <p>기준 거리 대비 RMSE는 23.23 mm에서 10.92 mm로, 거리 출력의 표준편차는 10.51 mm에서 4.12 mm로 줄었습니다.</p>
+        </div>
+      </article>
+
+      <article class="processing-block result-block combined-calibration" aria-labelledby="distance-calibration-title">
+    <header class="chapter-head"><span>02—3</span><div><p>거리 보정</p><h3 id="distance-calibration-title">비선형 거리 보정</h3></div><p>온도 보상과 적응형 필터를 거친 정전용량 신호를 비선형 보정 모델을 통해 거리로 변환했습니다. 보정된 거리와 신호 불확실성을 이후 ToF 융합에 사용했습니다.</p></header>
+    <div class="combined-flow" aria-label="정전용량 거리 변환"><div>보상·필터링된<br><strong>정전용량 신호</strong></div><span aria-hidden="true">→</span><div><strong>비선형 거리 보정</strong></div><span aria-hidden="true">→</span><div><strong>거리 추정</strong><br>및 불확실성 추정</div></div>
+  </article>
+  <article class="processing-block result-block" aria-labelledby="fusion-result-title">
+        <header class="chapter-head">
+          <span>02—4</span>
+          <div>
+            <p>센서 융합 설계 및 결과</p>
+            <h3 id="fusion-result-title">불확실성 기반 거리 융합</h3>
+          </div>
+          <p>
+            실시간 보정된 정전용량 거리에 1차 Taylor 근사를 적용해 거리 불확실성을
+            추정하고, 두 센서의 시야가 겹치는 영역에서 ToF 측정값과 Gaussian
+            분포로 결합했습니다.
+          </p>
+        </header>
+
+        <div class="fusion-single-row combined-fusion-results">
+
+
+          <section class="fusion-results-panel" aria-labelledby="fusion-evidence-title">
+            <header class="ema-card-head">
+              <span>02</span>
+              <strong id="fusion-evidence-title">거리 구간별 융합 결과</strong>
+            </header>
+
+            <div class="fusion-result-gallery">
+              <figure class="fusion-result-overview">
+                <img
+                  src="sensor-assets/Fused_tof_cap_all.png"
+                  alt="0에서 300 mm까지의 기준 거리, 정전용량 거리, ToF 거리와 융합 거리 출력"
+                  loading="lazy"
+                >
+                <figcaption>전체 구간 · 0–300 mm</figcaption>
+              </figure>
+
+              <div class="fusion-result-details">
+                <figure>
+                  <img
+                    src="sensor-assets/Fused_tof_cap_30_20.png"
+                    alt="200에서 300 mm 원거리 구간의 센서 융합 결과"
+                    loading="lazy"
+                  >
+                  <figcaption>원거리 · 200–300 mm</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="sensor-assets/Fused_tof_cap_20_10.png"
+                    alt="100에서 200 mm 중거리 구간의 센서 융합 결과"
+                    loading="lazy"
+                  >
+                  <figcaption>중거리 · 100–200 mm</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="sensor-assets/Fused_tof_cap_10_0.png"
+                    alt="보정 절차 수정 후 20에서 100 mm까지 근거리 재시험 결과"
+                    loading="lazy"
+                  >
+                  <figcaption>근거리 재시험 · 20–100 mm</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="fusion-quantitative" aria-label="거리 구간별 센서 정확도 비교">
+            <header class="ema-card-head">
+              <span>03</span>
+              <strong>구간별 거리 정확도 점수</strong>
+            </header>
+            <p class="sensor-evidence">약 300 mm에서 10 mm까지 평판을 이동한 최초 실험의 측정값을 구간별로 집계했습니다. 점수는 100%에서 정규화 절대오차를 뺀 값입니다. 위의 근거리 재시험은 보정 절차를 수정한 후 따로 진행했습니다.</p>
+            <div class="fusion-accuracy-scroll">
+              <div class="fusion-accuracy-table">
+                <div class="fusion-accuracy-row fusion-accuracy-head" aria-hidden="true">
+                  <span>센서 출력</span>
+                  <span>원거리<br>200–300 mm</span>
+                  <span>중거리<br>100–200 mm</span>
+                  <span>근거리<br>0–100 mm</span>
+                  <span>전체<br>0–300 mm</span>
+                </div>
+                <div class="fusion-accuracy-row">
+                  <strong>정전용량 거리</strong>
+                  <span>89.96%</span>
+                  <span>96.13%</span>
+                  <span>98.82%</span>
+                  <span>95.93%</span>
+                </div>
+                <div class="fusion-accuracy-row">
+                  <strong>ToF 거리</strong>
+                  <span>98.78%</span>
+                  <span>98.22%</span>
+                  <span>89.10%</span>
+                  <span>96.63%</span>
+                </div>
+                <div class="fusion-accuracy-row fusion-output-row">
+                  <strong>융합 거리</strong>
+                  <b>98.76%</b>
+                  <b>98.87%</b>
+                  <b>96.45%</b>
+                  <b>96.77%</b>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </section>
+
+
+<section class="sensor-section hardware-section hw-mount combined-integration" aria-labelledby="mount-title">
+  <header class="hw-heading"><div><p class="hw-kicker"><span>03</span> System integration</p><h2 id="mount-title">시스템 통합 및 로봇 적용</h2></div><p>실시간 센서 출력과 세 종류의 로봇에 적용한 결과를 확인했습니다. 센서 모듈은 유지하고 로봇별 링크 형상에 맞게 지지부와 체결 구조를 변경했습니다.</p></header>
+  <article class="live-sensor-output" aria-labelledby="live-output-title">
+        <header class="live-sensor-output-head">
+          <div>
+            <span>LIVE SENSOR OUTPUT</span>
+            <h3 id="live-output-title">실시간 센서 출력 확인</h3>
+          </div>
+          <p>
+            물체 접근에 따른 정전용량 raw 응답과 변환된 거리값을
+            실시간 대시보드에서 함께 확인했습니다.
+          </p>
+        </header>
+
+        <div class="live-sensor-output-stage" data-synchronized-videos>
+          <figure class="live-output-card live-output-overview">
+            <div class="live-output-video">
+              <video class="live-output-sync" autoplay muted loop playsinline controls preload="none">
+                <source src="sensor-assets/realtime-sensor-overview.mp4" type="video/mp4">
+                브라우저에서 MP4 영상을 재생할 수 없습니다.
+              </video>
+              <span class="live-output-badge">01 · Experiment</span>
+            </div>
+            <figcaption>
+              <strong>실제 센서 실험</strong>
+              <span>센서 접근과 측정 환경</span>
+            </figcaption>
+          </figure>
+
+          <div class="live-output-zoom" aria-hidden="true">
+            <span>화면 확대</span>
+            <i>→</i>
+          </div>
+
+          <figure class="live-output-card live-output-detail">
+            <div class="live-output-video">
+              <video class="live-output-sync" autoplay muted loop playsinline controls preload="none">
+                <source src="sensor-assets/realtime-dashboard-detail.mp4" type="video/mp4">
+                브라우저에서 MP4 영상을 재생할 수 없습니다.
+              </video>
+              <span class="live-output-badge">02 · Dashboard Detail</span>
+            </div>
+            <figcaption>
+              <strong>Raw 응답 → 거리 출력</strong>
+              <span>실시간 raw 추이 · 거리 추이 · raw–거리 응답</span>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+  <div class="deployment-validation">
           <header class="validation-head">
             <p>다종 로봇 적용</p>
             <div>
@@ -471,391 +855,16 @@
             <strong>센서 모듈은 유지하고 로봇별 장착 인터페이스만 변경했습니다.</strong>
           </p>
       </div>
-    </section>
 
-    <section class="sensor-section processing-section" aria-labelledby="fusion-title">
-      <header class="sensor-section-head">
-        <div class="section-index">
-          <span>02</span>
-          <p>신호 처리 및 융합</p>
-        </div>
-        <div>
-          <h2 id="fusion-title">데이터 처리<br>프레임워크</h2>
-          <p class="section-subtitle">필터링 · 거리 보정 · 센서 융합</p>
-          <p class="section-intro">
-            온도 영향 보상과 Adaptive EMA로 정전용량 응답을 안정화하고, 비선형
-            보정을 통해 거리로 변환했습니다. 이후 거리 구간에 따른 각 센서의
-            불확실성을 반영해 정전용량 거리와 ToF 측정값을 융합했습니다.
-          </p>
-        </div>
-      </header>
+</section>
 
-      <div class="processing-overview" aria-label="센서 데이터 처리 단계 요약">
-        <article>
-          <span>01</span>
-          <div>
-            <strong>온도 영향 보상</strong>
-            <p>Twin circuit으로 환경 변화 성분 제거</p>
-          </div>
-          <b>변동성 98.83% 개선</b>
-        </article>
-        <article>
-          <span>02</span>
-          <div>
-            <strong>Adaptive EMA</strong>
-            <p>신호 변화량에 따른 적응형 평활</p>
-          </div>
-          <b>Noise STD 61% ↓</b>
-        </article>
-        <article>
-          <span>03</span>
-          <div>
-            <strong>불확실성 기반 융합</strong>
-            <p>정전용량–ToF 거리의 가중 결합</p>
-          </div>
-          <b>전체 구간 96.77%</b>
-        </article>
-      </div>
-
-      <article class="live-sensor-output" aria-labelledby="live-output-title">
-        <header class="live-sensor-output-head">
-          <div>
-            <span>LIVE SENSOR OUTPUT</span>
-            <h3 id="live-output-title">실시간 센서 출력 확인</h3>
-          </div>
-          <p>
-            물체 접근에 따른 정전용량 raw 응답과 변환된 거리값을
-            실시간 대시보드에서 함께 확인했습니다.
-          </p>
-        </header>
-
-        <div class="live-sensor-output-stage" data-synchronized-videos>
-          <figure class="live-output-card live-output-overview">
-            <div class="live-output-video">
-              <video class="live-output-sync" autoplay muted loop playsinline controls preload="none">
-                <source src="sensor-assets/realtime-sensor-overview.mp4" type="video/mp4">
-                브라우저에서 MP4 영상을 재생할 수 없습니다.
-              </video>
-              <span class="live-output-badge">01 · Experiment</span>
-            </div>
-            <figcaption>
-              <strong>실제 센서 실험</strong>
-              <span>센서 접근과 측정 환경</span>
-            </figcaption>
-          </figure>
-
-          <div class="live-output-zoom" aria-hidden="true">
-            <span>화면 확대</span>
-            <i>→</i>
-          </div>
-
-          <figure class="live-output-card live-output-detail">
-            <div class="live-output-video">
-              <video class="live-output-sync" autoplay muted loop playsinline controls preload="none">
-                <source src="sensor-assets/realtime-dashboard-detail.mp4" type="video/mp4">
-                브라우저에서 MP4 영상을 재생할 수 없습니다.
-              </video>
-              <span class="live-output-badge">02 · Dashboard Detail</span>
-            </div>
-            <figcaption>
-              <strong>Raw 응답 → 거리 출력</strong>
-              <span>실시간 raw 추이 · 거리 추이 · raw–거리 응답</span>
-            </figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="processing-block result-block" aria-labelledby="temperature-result-title">
-        <header class="chapter-head">
-          <span>02—1</span>
-          <div>
-            <p>온도 영향 보상 결과</p>
-            <h3 id="temperature-result-title">온도 변화에 따른 신호 보상</h3>
-          </div>
-          <p>
-            환경 변화만 감지하는 Twin LC 회로를 기준으로 센싱 신호의
-            온도 영향을 보상했습니다.
-          </p>
-        </header>
-
-        <div class="temperature-pair-grid">
-          <figure class="temperature-pair-card temperature-principle-card">
-            <header class="ema-card-head">
-              <span>01</span>
-              <strong>Twin circuit 기반 보상 원리</strong>
-            </header>
-            <div class="temperature-pair-visual">
-              <img
-                src="sensor-assets/temperature-compensation-algorithm.png"
-                alt="Twin circuit과 선형 회귀를 이용해 정전용량 신호의 온도 영향을 보상하는 과정"
-                loading="lazy"
-              >
-            </div>
-            <figcaption>
-              비접근 구간의 센싱·보상 채널 관계를 추정하고, 센싱 신호에서 환경 변화 성분을 제거했습니다.
-            </figcaption>
-          </figure>
-
-          <figure class="temperature-pair-card temperature-result-card">
-            <header class="ema-card-head">
-              <span>02</span>
-              <strong>온도 변화 구간의 보상 결과</strong>
-            </header>
-            <div class="temperature-pair-visual">
-              <img
-                src="sensor-assets/temperature-compensation-result.jpg"
-                alt="온도 변화에 따른 센싱 전극과 보상 전극의 정전용량 응답, 보상 신호 및 회귀 계수 변화"
-                loading="lazy"
-              >
-            </div>
-            <figcaption>
-              원신호는 온도에 따라 변했지만 보상 신호는 기준선 부근을 유지했으며, 하단에는 갱신된 회귀계수를 표시했습니다.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="ema-key-result temperature-key-result">
-          <span>Key result</span>
-          <strong>Raw data 대비 변동성 98.83% 개선</strong>
-          <p>온도 변화에 따른 정전용량 신호의 변동을 억제해 기준선 부근의 안정적인 출력을 유지했습니다.</p>
-        </div>
-      </article>
-
-      <article class="processing-block result-block" aria-labelledby="calibration-result-title">
-        <header class="chapter-head">
-          <span>02—2</span>
-          <div>
-            <p>정전용량 신호 안정화</p>
-            <h3 id="calibration-result-title">Adaptive EMA Filter</h3>
-          </div>
-          <p>
-            신호 변화량에 따라 평활 계수 α를 조절해 안정 구간의 노이즈를 줄이면서,
-            물체가 접근하는 구간의 거리 변화는 빠르게 추종했습니다.
-          </p>
-        </header>
-
-        <div class="ema-dashboard">
-          <section class="ema-comparison-card" aria-labelledby="ema-comparison-title">
-            <header class="ema-card-head">
-              <span>01</span>
-              <strong id="ema-comparison-title">필터 적용 전후 비교</strong>
-            </header>
-
-            <div
-              class="calibration-comparison"
-              role="group"
-              aria-label="Adaptive EMA 적용 전후의 보정된 정전용량 거리 비교"
-            >
-              <figure class="calibration-panel calibration-panel-before">
-                <div class="calibration-plot">
-                  <img
-                    src="sensor-assets/distance-output-calibration.png"
-                    alt="필터를 적용하지 않은 정전용량 거리 출력"
-                    loading="lazy"
-                  >
-                </div>
-                <figcaption>필터 미적용</figcaption>
-              </figure>
-              <figure class="calibration-panel calibration-panel-after">
-                <div class="calibration-plot">
-                  <img
-                    src="sensor-assets/distance-output-calibration.png"
-                    alt="Adaptive EMA를 적용한 정전용량 거리 출력"
-                    loading="lazy"
-                  >
-                </div>
-                <figcaption>Adaptive EMA 적용</figcaption>
-              </figure>
-            </div>
-
-            <div class="ema-quantitative" aria-label="Adaptive EMA 정량 비교">
-              <strong>정량 성능 비교</strong>
-              <div class="ema-metric-table">
-                <div class="ema-metric-row ema-metric-head" aria-hidden="true">
-                  <span>지표</span>
-                  <span>필터 미적용</span>
-                  <span>Adaptive EMA</span>
-                  <span>개선율</span>
-                </div>
-                <div class="ema-metric-row">
-                  <strong>Noise STD</strong>
-                  <span>10.51 mm</span>
-                  <span>4.12 mm</span>
-                  <b>61% ↓</b>
-                </div>
-                <div class="ema-metric-row">
-                  <strong>RMSE</strong>
-                  <span>22.54 mm</span>
-                  <span>10.81 mm</span>
-                  <b>52% ↓</b>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <aside class="ema-method-card" aria-labelledby="ema-method-title">
-            <header class="ema-card-head">
-              <span>02</span>
-              <strong id="ema-method-title">Adaptive EMA 적용 원리</strong>
-            </header>
-
-            <div class="ema-equation-block">
-              <span>Update equation</span>
-              <p>μ<sub>k</sub> = (1 − α<sub>k</sub>) μ<sub>k−1</sub> + α<sub>k</sub> ΔC<sub>k</sub></p>
-            </div>
-
-            <div class="ema-rule-block">
-              <span>신호 변화량 기반 α 조절</span>
-              <p>Δk = |ΔC<sub>k</sub> − μ<sub>k−1</sub>|</p>
-              <div class="ema-rule-grid">
-                <article>
-                  <strong>변화량이 작을 때</strong>
-                  <b>α<sub>slow</sub></b>
-                  <p>평활 강도를 높여<br>노이즈 감소</p>
-                </article>
-                <article>
-                  <strong>변화량이 클 때</strong>
-                  <b>α<sub>fast</sub></b>
-                  <p>필터 응답을 높여<br>거리 변화 추종</p>
-                </article>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="ema-key-result">
-          <span>Key result</span>
-          <strong>노이즈 61% 감소</strong>
-          <p>안정 구간의 출력 변동을 줄이면서 접근 구간의 빠른 거리 변화는 유지했습니다.</p>
-        </div>
-      </article>
-
-      <article class="processing-block result-block" aria-labelledby="fusion-result-title">
-        <header class="chapter-head">
-          <span>02—3</span>
-          <div>
-            <p>센서 융합 설계 및 결과</p>
-            <h3 id="fusion-result-title">불확실성 기반 거리 융합</h3>
-          </div>
-          <p>
-            실시간 보정된 정전용량 거리에 1차 Taylor 근사를 적용해 거리 불확실성을
-            추정하고, 두 센서의 시야가 겹치는 영역에서 ToF 측정값과 Gaussian
-            분포로 결합했습니다.
-          </p>
-        </header>
-
-        <div class="fusion-single-row">
-          <figure class="fusion-framework-panel">
-            <header class="ema-card-head">
-              <span>01</span>
-              <strong>전체 데이터 처리 및 센서 융합 프레임워크</strong>
-            </header>
-            <div class="fusion-framework-image">
-              <img
-                src="sensor-assets/data-processing-framework.png"
-                alt="온도 영향 보상과 Adaptive EMA부터 실시간 거리 보정, 불확실성 모델링, Gaussian 기반 정전용량–ToF 융합까지의 전체 프레임워크"
-                loading="lazy"
-              >
-            </div>
-            <figcaption>
-              정전용량 거리의 불확실성을 추정하고, Gaussian 기반 가중 결합으로 ToF 측정값과 하나의 거리 출력으로 통합했습니다.
-            </figcaption>
-          </figure>
-
-          <section class="fusion-results-panel" aria-labelledby="fusion-evidence-title">
-            <header class="ema-card-head">
-              <span>02</span>
-              <strong id="fusion-evidence-title">거리 구간별 융합 결과</strong>
-            </header>
-
-            <div class="fusion-result-gallery">
-              <figure class="fusion-result-overview">
-                <img
-                  src="sensor-assets/Fused_tof_cap_all.png"
-                  alt="0에서 300 mm까지의 기준 거리, 정전용량 거리, ToF 거리와 융합 거리 출력"
-                  loading="lazy"
-                >
-                <figcaption>전체 구간 · 0–300 mm</figcaption>
-              </figure>
-
-              <div class="fusion-result-details">
-                <figure>
-                  <img
-                    src="sensor-assets/Fused_tof_cap_30_20.png"
-                    alt="200에서 300 mm 원거리 구간의 센서 융합 결과"
-                    loading="lazy"
-                  >
-                  <figcaption>원거리 · 200–300 mm</figcaption>
-                </figure>
-                <figure>
-                  <img
-                    src="sensor-assets/Fused_tof_cap_20_10.png"
-                    alt="100에서 200 mm 중거리 구간의 센서 융합 결과"
-                    loading="lazy"
-                  >
-                  <figcaption>중거리 · 100–200 mm</figcaption>
-                </figure>
-                <figure>
-                  <img
-                    src="sensor-assets/Fused_tof_cap_10_0.png"
-                    alt="0에서 100 mm 근거리 구간의 센서 융합 결과"
-                    loading="lazy"
-                  >
-                  <figcaption>근거리 · 0–100 mm</figcaption>
-                </figure>
-              </div>
-            </div>
-          </section>
-
-          <section class="fusion-quantitative" aria-label="거리 구간별 센서 정확도 비교">
-            <header class="ema-card-head">
-              <span>03</span>
-              <strong>정량 성능 비교</strong>
-            </header>
-            <div class="fusion-accuracy-scroll">
-              <div class="fusion-accuracy-table">
-                <div class="fusion-accuracy-row fusion-accuracy-head" aria-hidden="true">
-                  <span>센서 출력</span>
-                  <span>원거리<br>200–300 mm</span>
-                  <span>중거리<br>100–200 mm</span>
-                  <span>근거리<br>0–100 mm</span>
-                  <span>전체<br>0–300 mm</span>
-                </div>
-                <div class="fusion-accuracy-row">
-                  <strong>정전용량 거리</strong>
-                  <span>89.96%</span>
-                  <span>96.13%</span>
-                  <span>98.82%</span>
-                  <span>95.93%</span>
-                </div>
-                <div class="fusion-accuracy-row">
-                  <strong>ToF 거리</strong>
-                  <span>98.78%</span>
-                  <span>98.22%</span>
-                  <span>89.10%</span>
-                  <span>96.63%</span>
-                </div>
-                <div class="fusion-accuracy-row fusion-output-row">
-                  <strong>융합 거리</strong>
-                  <b>98.76%</b>
-                  <b>98.87%</b>
-                  <b>96.45%</b>
-                  <b>96.77%</b>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </article>
-    </section>
-
-    <a class="next-project" href="self-detection-compensation.html">
+<a class="next-project" href="self-detection-compensation.html">
       <span>Next project</span>
-      <strong>Self-Detection Compensation →</strong>
+      <strong>Self-Sensing Compensation &amp; Sensor Fusion →</strong>
     </a>
 
     <footer class="project-footer">
-      <span>© 2026 Song Youngbin</span>
+      <span>© 2026 Young Bin Song</span>
       <a href="../index.html">Home ↑</a>
     </footer>
   </main>
@@ -883,5 +892,5 @@
     });
   </script>
 
-</body>
+<dialog id="pcb-lightbox" aria-labelledby="zoom-title"><header><span id="zoom-title"></span><button type="button" id="zoom-close" aria-label="확대 보기 닫기">닫기 ×</button></header><div class="zoom-space"><img id="zoom-pic" alt=""></div><div class="zoom-controls"><button type="button" id="zoom-factor">2배 확대</button><a id="zoom-original" href="board-renders/trio.png" rel="noopener" target="_blank">원본 보기 ↗</a></div></dialog></body>
 </html>
